@@ -7,6 +7,20 @@
   <description>Notes on building with AI, privacy and safety, and bringing AI into organisations.</description>
   <language>en-gb</language>
   <item>
+    <title>The guardrail stood down because a person asked</title>
+    <link>https://mcclelland.info/writing/who-can-switch-it-off</link>
+    <guid>https://mcclelland.info/writing/who-can-switch-it-off.html</guid>
+    <pubDate>Mon, 28 Dec 2026 08:45:00 +0000</pubDate>
+    <description>OpenAI’s monitor saw a safeguard being overridden and let it pass, because the user had asked for it. Decide who may switch a guardrail off before anyone needs to.</description>
+  </item>
+  <item>
+    <title>Count the checking time</title>
+    <link>https://mcclelland.info/writing/count-the-checking-time</link>
+    <guid>https://mcclelland.info/writing/count-the-checking-time.html</guid>
+    <pubDate>Mon, 28 Dec 2026 08:30:00 +0000</pubDate>
+    <description>An agent only earns its place when it gets the job right more often than checking costs you. Most pilots never measure the checking.</description>
+  </item>
+  <item>
     <title>Goals follow the view</title>
     <link>https://mcclelland.info/writing/goals-follow-the-view</link>
     <guid>https://mcclelland.info/writing/goals-follow-the-view.html</guid>
