@@ -46,7 +46,7 @@
       <div><b>Never list first</b><span>What a system must never do is agreed at the start, and enforced by design rather than by instruction alone.</span></div>
       <div><b>Data has boundaries</b><span>Which part may see which data is decided before what to build. Some data no AI ever reaches.</span></div>
       <div><b>Authority is earned</b><span>Read-only first. An AI acts on its own only after it has been tested, and every action can be undone.</span></div>
-      <div><b>Evidence, not assertion</b><span>Tests before code, an independent reviewer, bars set in advance, and a red team that plays the attacker.</span></div>
+      <div><b>Evidence first</b><span>Tests before code, an independent reviewer, bars set in advance, and a red team that plays the attacker.</span></div>
     </div>
     <p class="ix-follow" style="margin:-1.4rem 0 2.6rem"><a href="../safety/">The safety and governance techniques behind these principles →</a></p>
     <div class="cases" id="case-studies">
@@ -85,7 +85,7 @@
           <p>An internal tool that answers procurement questionnaires from an organisation's own knowledge base, rebuilt over twenty-five sprints from a prototype first made in three hours for a job interview, and now running as an invite-only demo where a visitor can try it on a sample questionnaire. It shows how AI can be designed into a knowledge-heavy business process to make it faster, more accurate, and more repeatable, and how the same pattern carries over to support, HR, onboarding, bids, and other flows.</p>
           <ul class="guards">
             <li>Drafts only from cited sources, checked in code: all 305 claims in the test drafts judged supported, and the judge caught 95 of 95 planted ones.</li>
-            <li>Confidence is calibrated, not guessed; bulk approval needs the checker's "yes", and pricing and legal questions always go to a person.</li>
+            <li>Confidence is calibrated on a test set; bulk approval needs the checker's "yes", and pricing and legal questions always go to a person.</li>
             <li>The knowledge base learns from every response, with provenance, review dates, and an admin's review of members' changes.</li>
             <li>Every agreed test case runs as a browser test on every push, including on a staging copy with the real AI, and I sign off each sprint from a page of recordings.</li>
           </ul>
@@ -97,11 +97,11 @@
         <div>
           <div class="tag">Agentic application</div>
           <h3>Job Scout: a guarded, private job search</h3>
-          <p>An automated job search and application tracker that runs every morning on my own mailbox and career record. It reads alerts and replies, reads the full adverts, scores each role, drafts a CV and letter for the best few, has a second agent check every claim, and lays it all out on a private board. It never applies, replies or contacts anyone; I make every decision. A demo copy, running on made-up data, is public on GitHub.</p>
+          <p>An automated job search and application tracker that runs every morning on my own mailbox and career record. It reads alerts and replies, reads the full adverts, scores each role, drafts a CV and letter for the best few, has a second agent check every claim, and lays it all out on a private board. It never applies, replies, or contacts anyone; I make every decision. A demo copy, running on made-up data, is public on GitHub.</p>
           <ul class="guards">
             <li>Adverts and emails are read by a model on the local PC, with no tools and no internet access; only a checked summary leaves the machine.</li>
             <li>An independent reviewer must quote the career record for every claim it accepts, and code confirms each quote exists.</li>
-            <li>Measured, not assumed: 21 of 22 adverts read correctly, and all ten hostile red-team inputs stopped.</li>
+            <li>Tested before use: 21 of 22 adverts read correctly, and all ten hostile red-team inputs stopped.</li>
           </ul>
           <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center"><a class="btn primary" href="../case-studies/rory-mcclelland-job-scout-case-study.pdf" download>Download the PDF ↓</a><a class="btn" href="https://github.com/rorymcclelland/job-scout-demo" target="_blank" rel="noopener">View the demo on GitHub ↗</a><span class="meta" style="margin-left:.3rem">6 pages · A4</span></div>
         </div>
@@ -113,9 +113,9 @@
           <h3>How I build with AI: guardrails first</h3>
           <p>When I build software, Claude is the engineering team, and I run it as I would a human one: job stories, a ranked backlog, short sprints with a definition of ready, tests before code, and a close that leaves nothing stranded. The note covers where my approach to privacy comes from, the build cycle, and the seven guardrail principles I apply to anything that uses AI, with examples from two of my own builds.</p>
           <ul class="guards">
-            <li>An AI agent only where isolation, independence or on-demand use calls for one; everything else is ordinary, testable code.</li>
+            <li>An AI agent only where isolation, independence, or on-demand use calls for one; everything else is ordinary, testable code.</li>
             <li>Text written by strangers is treated as data, never as instructions.</li>
-            <li>A paper trail a reviewer would ask for: decision log, system card, threat model and a risk register organised by the NIST AI Risk Management Framework.</li>
+            <li>A paper trail a reviewer would ask for: decision log, system card, threat model, and a risk register organised by the NIST AI Risk Management Framework.</li>
           </ul>
           <a class="btn primary" href="../case-studies/rory-mcclelland-how-i-build-with-ai.pdf" download>Download the PDF ↓</a><span class="meta">5 pages · A4</span>
           <p class="ix-follow" style="margin-top:.9rem"><a href="../build/">Read the summary: how the build runs →</a></p>
@@ -126,7 +126,7 @@
         <div>
           <div class="tag">Product build</div>
           <h3>Task oversight: one list I can trust</h3>
-          <p>My tasks were spread across two AI assistants, a task manager and notes on the local PC, and no single list was complete. This app pulls them into one view, ranks them on an Eisenhower matrix and sets them against the calendar. It was built in seven phases from a job-story backlog, with every structural choice written down, and the full code and documentation are public.</p>
+          <p>My tasks were spread across two AI assistants, a task manager, and notes on the local PC, and no single list was complete. This app pulls them into one view, ranks them on an Eisenhower matrix, and sets them against the calendar. It was built in seven phases from a job-story backlog, with every structural choice written down, and the full code and documentation are public.</p>
           <ul class="guards">
             <li>Local only: tasks stay in one file on the local PC, every source is read-only, and only the app's own page may change a task.</li>
             <li>Nothing is ever deleted, and a task file the app can't read is never overwritten.</li>
@@ -142,7 +142,7 @@
       <div class="build">
         <div class="tag">Asynchronous by default · built with an AI coding tool</div>
         <h4>Meeting Tool</h4>
-        <p>Built on the principle that work should be asynchronous by default. It is designed to follow Slack and email conversations and suggest a meeting only when ambiguity, confusion and frustration reach a set level, then find a free slot and send the invitations.</p>
+        <p>Built on the principle that work should be asynchronous by default. It is designed to follow Slack and email conversations and suggest a meeting only when ambiguity, confusion, and frustration reach a set level, then find a free slot and send the invitations.</p>
       </div>
     </div>
   </div>
