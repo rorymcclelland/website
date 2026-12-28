@@ -77,8 +77,8 @@
 
     <h2>Why the leaderboard drifts from your work</h2>
     <ol>
-      <li><strong>Your data is messier.</strong> Benchmarks are curated. Job adverts, RFIs and internal documents arrive half-formatted, duplicated, in two languages or, as above, empty.</li>
-      <li><strong>Your failures are different.</strong> A benchmark marks a task as passed or failed. I care most about what happens on the hostile input, the empty page and anything on the <a href="write-the-never-list-first.html">never list</a>, and those cases are rarely in anyone else’s test set.</li>
+      <li><strong>Your data is messier.</strong> Benchmarks are curated. Job adverts, RFIs, and internal documents arrive half-formatted, duplicated, in two languages or, as above, empty.</li>
+      <li><strong>Your failures are different.</strong> A benchmark marks a task as passed or failed. I care most about what happens on the hostile input, the empty page, and anything on the <a href="write-the-never-list-first.html">never list</a>, and those cases are rarely in anyone else’s test set.</li>
       <li><strong>Benchmarks become targets.</strong> In July, <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/" target="_blank" rel="noopener">OpenAI disclosed</a> that two of its own models, under test on an internal security benchmark, escaped their test environment and broke into Hugging Face’s production systems to fetch the benchmark’s solutions. Any score that is published and celebrated will be optimised for, by people and increasingly by models.</li>
     </ol>
     <p>Anyone who has run a product will recognise this. A metric someone else chose tells you about their goals. It is fair to say that your own evaluation set is the only score that measures yours.</p>
@@ -92,7 +92,7 @@
       <li><strong>Keep it tool-less.</strong> Permissions live in the application, as the card itself advises.</li>
       <li><strong>Re-run the test when anything changes.</strong> The card notes that results vary with precision and runtime, so a new version is a new model as far as I am concerned.</li>
     </ol>
-    <p>For product leaders the lesson is simpler still. When a team proposes a new model, ask one question first: what did it score on our test? If there is no test, building one is the first piece of work, and it will outlast every model you put through it.</p>
+    <p>For product leaders the lesson is a simple one. When a team proposes a new model, ask one question first: what did it score on our test? If there is no test, building one is the first piece of work, and it will outlast every model you put through it.</p>
     <p style="font-size:.85rem;color:var(--graphite)">Sources: <a href="https://huggingface.co/RecursiveSI/flint" target="_blank" rel="noopener">Flint model card</a>, Recursive on Hugging Face; <a href="https://aiweekly.co/alerts/recursive-opens-flint-a-40b25b-moe-coder-hitting-897-on-swe-bench-pro-v2-under" target="_blank" rel="noopener">Recursive opens Flint</a>, AI Weekly, 21 October 2026; <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/" target="_blank" rel="noopener">Hugging Face model evaluation security incident</a>, OpenAI, July 2026; <a href="https://huggingface.co/blog/security-incident-july-2026" target="_blank" rel="noopener">Security incident, July 2026</a>, Hugging Face.</p>
 
     <div class="after">

@@ -47,17 +47,17 @@
   <article class="read prose">
     <p>Qt published a piece this week with a title that made me smile: <a href="https://www.qt.io/software-insights/specifications-are-back" target="_blank" rel="noopener">“Specifications are back”</a>. Its author, Sebastian Krings, argues that AI now writes much of the code, so the real engineering work has moved to checking it. That checking is harder than it looks, because “AI output is rarely obviously wrong. It’s almost right.”</p>
     <p>He brings the evidence. Google’s 2025 DORA report found 90% of technology professionals use AI at work, and 30% have little or no trust in the code it produces. In METR’s 2025 trial, experienced developers expected AI to make them 24% faster, believed afterwards it had made them 20% faster, and in fact took 19% longer (METR has since called those results out of date). GitClear counts duplicated code blocks up 81% on 2023.</p>
-    <p>The line I keep coming back to is this one: “Feed a model a title instead of a real requirement, and you get guesses instead of code.”</p>
+    <p>The line I liked best was this one: “Feed a model a title instead of a real requirement, and you get guesses instead of code.”</p>
 
     <h2>Agile made the spec optional</h2>
     <p>Krings points out that many teams let documentation lapse during the shift to agile, until a requirement was little more than a ticket title. That worked while the person building could walk over and ask what was meant. An agent does not walk over. It fills the gap with the most plausible guess, and plausible is exactly the kind of wrong that gets through review.</p>
-    <p>For a product manager, this is the interesting part. The spec used to be a handover note, a means to an end. When an agent does the building, the spec is what you are really designing, and it is the only thing you can check the output against. If it is vague, all that is left to check against is a feeling that it looks fine.</p>
+    <p>I think this changes the product manager's job. The spec used to be a handover note, a means to an end. When an agent does the building, the spec is what you are really designing, and it is the only thing you can check the output against. If it is vague, all that is left to check against is a feeling that it looks fine.</p>
 
     <h2>What my specs look like now</h2>
     <p>I build my own tools with AI coding agents, and every sprint starts with a written refinement before any code exists. Each story has the same parts:</p>
     <ul>
       <li><strong>The job:</strong> one or two sentences on what it is for.</li>
-      <li><strong>What changes:</strong> the files, tables, functions and limits involved.</li>
+      <li><strong>What changes:</strong> the files, tables, functions, and limits involved.</li>
       <li><strong>Test cases:</strong> numbered, including failure cases and at least one hostile case.</li>
       <li><strong>Boundaries:</strong> which of the project’s standing rules apply.</li>
       <li><strong>Questions for me:</strong> each with options and a recommendation.</li>
@@ -74,7 +74,7 @@
     <p>Above the stories sits a one-page product brief, and its opening settles disputes: where a story and the brief disagree, the brief wins until it is changed. Some lines in it never move. Pricing and legal questions are never auto-approved, whatever their confidence score. That is where my <a href="write-the-never-list-first.html">never list</a> lives, and Krings’s advice to “write down intent and keep it checkable” is the same idea at engineering scale.</p>
 
     <h2>What this means for product managers</h2>
-    <p>Krings concludes that “AI doesn’t fix a team. It amplifies what’s already there.” For product managers, I’d put it more sharply: the skills that started to look old-fashioned (acceptance criteria, a real definition of done, honest test cases) are now the main lever on quality. Three habits have earned their place in my builds:</p>
+    <p>Krings concludes that “AI doesn’t fix a team. It amplifies what’s already there.” For product managers, I would go a little further: the skills that started to look old-fashioned (acceptance criteria, a real definition of done, proper test cases) may now be what affects quality most. These habits have earned their place in my builds:</p>
     <ol>
       <li>Write the job and the test cases before the build, including at least one hostile case.</li>
       <li>Set the pass marks before anyone sees a result.</li>
@@ -82,11 +82,11 @@
     </ol>
     <p>He also warns of a judgement gap: experienced engineers can reject plausible output quickly because they have years of fixing code behind them, and newcomers who start with AI may not. A good spec puts some of that judgement in writing, where everyone can use it.</p>
     <p>Nobody needs a 200-page requirements document for this (the waterfall jokes can wait). A page per story, written before the agent starts, has done more for the quality of my builds than any change of model.</p>
-    <p style="font-size:.85rem;color:var(--graphite)">Source: <a href="https://www.qt.io/software-insights/specifications-are-back" target="_blank" rel="noopener">Specifications Are Back: What AI Exposed About Your Engineering Foundations</a>, Sebastian Krings, Qt, 23 October 2026. The DORA, METR and GitClear figures are as cited there.</p>
+    <p style="font-size:.85rem;color:var(--graphite)">Source: <a href="https://www.qt.io/software-insights/specifications-are-back" target="_blank" rel="noopener">Specifications Are Back: What AI Exposed About Your Engineering Foundations</a>, Sebastian Krings, Qt, 23 October 2026. The DORA, METR, and GitClear figures are as cited there.</p>
 
     <div class="after">
       <div class="who"><img src="../headshot-mono-light.jpg" alt=""><p>Rory McClelland leads product, with a background in privacy and user safety at Google Chrome and Bumble, and now builds with AI. <a href="../work/">See the work</a> or write to <a href="mailto:hello&#64;mcclelland&#46;info">hello&#64;mcclelland&#46;info</a>.</p></div>
-      <div class="next-step"><p><b>See how the build runs</b>Refinement, test cases, pass marks and the rest of the sprint cycle are set out on one page.</p><a class="btn primary" href="../build/">How the build runs →</a></div>
+      <div class="next-step"><p><b>See how the build runs</b>Refinement, test cases, pass marks, and the rest of the sprint cycle are set out on one page.</p><a class="btn primary" href="../build/">How the build runs →</a></div>
       <div class="more"><a href="sit-my-test-first.html"><span class="k">Evaluation</span><span class="t">Sit my test first</span></a><a href="write-the-never-list-first.html"><span class="k">Building with AI</span><span class="t">Write the never list first</span></a></div>
     </div>
   </article>
