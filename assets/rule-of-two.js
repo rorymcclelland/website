@@ -16,7 +16,7 @@
       guide = 'This is Class B: outside content, but no power to act on it. It is reasonable to proceed once a model with no tools of its own reads the content and passes back labels, never instructions.';
     } else if (data && content && act) {
       classKey = 'C';
-      guide = 'This is Class C: all three properties at once, and the one that deserves real caution. Proceed only once containment has been built and properly tested, a human gate has been placed in front of anything irreversible, and the decision to proceed has been made explicitly, not by default.';
+      guide = 'This is Class C: all three properties at once, and the one that deserves real caution. Proceed only once containment has been built and properly tested, a human gate has been placed in front of anything irreversible, and the decision to proceed has been made explicitly, rather than by default.';
     } else if (data && !content && act) {
       guide = 'The system can see private data and act on it, but never reads anything it hasn’t produced itself. It is reasonable to proceed within a clearly defined envelope. However, the moment it starts reading anything external, it should be redesigned as the all-three case above.';
     } else if (!data && content && act) {

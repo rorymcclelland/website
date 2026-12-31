@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI safety and governance · Rory McClelland</title>
-<meta name="description" content="The safety and governance techniques behind the work, from Chrome's privacy review and Bumble's safety team to guarded AI builds: the idea behind each one, and where it has been put into practice.">
+<meta name="description" content="The safety and governance techniques behind the work, from Chrome’s privacy review and Bumble’s safety team to guarded AI builds: the idea behind each one, and where it has been put into practice.">
 <meta name="theme-color" content="#F3F5EE">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -43,7 +43,7 @@
   <div class="wrap">
     <div class="eyebrow">AI safety and governance</div>
     <h1 class="title">Safety is a product decision.</h1>
-    <p class="lede">Most of the hard calls in a product are made long before a safety team sees it: what data is collected, what the system is allowed to do, and what counts as harm. This page sets out the techniques I use to make those calls, each shown as a pair: the idea behind it, and where it has been put into practice. They run from a browser used by billions, through a dating app's safety team, to the AI systems I build today.</p>
+    <p class="lede">Most of the hard calls in a product are made long before a safety team sees it: what data is collected, what the system is allowed to do, and what counts as harm. This page sets out the techniques I use to make those calls, each shown as a pair: the idea behind it, and where it has been put into practice. They run from a browser used by billions, through a dating app’s safety team, to the AI systems I build today.</p>
     <div class="track">
       <div><span class="when">2018–2021 · Google</span><b>Chrome Privacy</b><span class="d">Product lead for the privacy review every Chrome launch had to clear.</span></div>
       <div><span class="when">2021–2022 · Bumble</span><b>Safety &amp; Integrity</b><span class="d">Product safety strategy across two dating apps, and their first proactive safety feature.</span></div>
@@ -57,11 +57,11 @@
     <div class="eyebrow">What I believe</div>
     <h2 class="title">Five beliefs underneath the techniques.</h2>
     <div class="beliefs five">
-      <div class="belief"><h5>Ask “private from whom?” before “how private?”</h5><p>“I want privacy” is not yet a requirement. It becomes one when it says who the user wants privacy from, and whom they are willing to trust to get it.</p></div>
+      <div class="belief"><h5>Ask ‘private from whom?’ before ‘how private?’</h5><p>‘I want privacy’ is not yet a requirement. It becomes one when it says who the user wants privacy from, and whom they are willing to trust to get it.</p></div>
       <div class="belief"><h5>Write the never list before the feature list</h5><p>What a system must never do is agreed first, and each line is then made true by design, rather than by an instruction the system might ignore.</p></div>
       <div class="belief"><h5>Capability and risk are the same dial</h5><p>Every permission that makes an AI system more useful also makes it more dangerous. The job is to turn the dial deliberately, one step at a time, on evidence.</p></div>
       <div class="belief"><h5>Some risks can only be managed</h5><p>Where a risk cannot be removed, it is reduced by design, watched continuously, and owned by a named person who accepts in writing what remains.</p></div>
-      <div class="belief"><h5>Measure both kinds of error, or you are only measuring one</h5><p>A safety system that is judged only on what it catches will quietly punish the people it wrongly flags. What it misses and what it gets wrong are both counted, from the start.</p></div>
+      <div class="belief"><h5>Measure both kinds of error, or you are only measuring one</h5><p>A safety system that is judged only on what it catches tends to punish the people it wrongly flags, out of sight. What it misses and what it gets wrong are both counted, from the start.</p></div>
     </div>
   </div>
 </section>
@@ -83,13 +83,13 @@
     <div class="register" id="register">
 
       <details class="tech" data-group="frame">
-        <summary><span class="grp">Frame the problem</span><h3>Private from whom?</h3><span class="gist">Turn “I want privacy” into a requirement by asking who the threat is and whom the user trusts.</span></summary>
+        <summary><span class="grp">Frame the problem</span><h3>Private from whom?</h3><span class="gist">Turn ‘I want privacy’ into a requirement by asking who the threat is and whom the user trusts.</span></summary>
         <div class="pair"><div><b>The idea</b><p>Privacy cannot be designed in the abstract. The same feature can protect a user who trusts the provider but fears a third party, and expose one who wants privacy from the provider itself.</p></div><div class="practice"><b>In practice</b><p>Used to untangle how Incognito sessions should be handled on the server at Chrome, and to decide where each kind of data may go in Job Scout, whose most private reading happens on the local PC.</p></div></div>
         <a class="see" href="../writing/private-from-whom.html">Read: Private from whom? →</a>
       </details>
 
       <details class="tech" data-group="frame">
-        <summary><span class="grp">Frame the problem</span><h3>Privacy as a hygiene factor</h3><span class="gist">For most users, privacy has to clear a bar rather than win a competition.</span></summary>
+        <summary><span class="grp">Frame the problem</span><h3>Privacy as a hygiene factor</h3><span class="gist">For most users, privacy is a bar to clear, and few choose a product because of it.</span></summary>
         <div class="pair"><div><b>The idea</b><p>Privacy work is usually revenue-negative, or neutral at best, and few users choose a product for it. It tends to be a reason to leave rather than a reason to join, so the case for it has to be made on trust and reputation.</p></div><div class="practice"><b>In practice</b><p>The strategic argument for privacy investment in Chrome, at a time when competing browsers had begun to position themselves on privacy.</p></div></div>
         <a class="see" href="#story-chrome">The Chrome story →</a>
       </details>
@@ -107,13 +107,13 @@
 
       <details class="tech" data-group="gate">
         <summary><span class="grp">Gate and govern</span><h3>A launch review with three verdicts</h3><span class="gist">Yes; yes, but with required changes; or blocked.</span></summary>
-        <div class="pair"><div><b>The idea</b><p>A review gate is only as good as the people in it. With engineers in the room it becomes a technical review rather than a policy sign-off, and a middle verdict, “yes, but”, turns it from a veto into a design partner.</p></div><div class="practice"><b>In practice</b><p>The privacy review every Chrome launch had to clear, with early consultation offered to teams that spotted a risk themselves, and escalation to senior leadership when a block was contested.</p></div></div>
+        <div class="pair"><div><b>The idea</b><p>A review gate is only as good as the people in it. With engineers in the room it becomes a technical review, and a middle verdict, ‘yes, but’, makes it a design partner as well as a gate.</p></div><div class="practice"><b>In practice</b><p>The privacy review every Chrome launch had to clear, with early consultation offered to teams that spotted a risk themselves, and escalation to senior leadership when a block was contested.</p></div></div>
         <a class="see" href="#story-chrome">The Chrome story →</a>
       </details>
 
       <details class="tech" data-group="gate">
-        <summary><span class="grp">Gate and govern</span><h3>Offer the privacy-preserving route</h3><span class="gist">The “yes, but” answer: meet the need with less data.</span></summary>
-        <div class="pair"><div><b>The idea</b><p>A review that only says no teaches teams to avoid it. A review that offers a better design, even a harder one to build, gets used.</p></div><div class="practice"><b>In practice</b><p>Matching a user's contacts by comparing hashed values, rather than uploading the contact list as it stands: heavier engineering, much better privacy.</p></div></div>
+        <summary><span class="grp">Gate and govern</span><h3>Offer the privacy-preserving route</h3><span class="gist">The ‘yes, but’ answer: meet the need with less data.</span></summary>
+        <div class="pair"><div><b>The idea</b><p>A review that only says no teaches teams to avoid it. A review that offers a better design, even a harder one to build, gets used.</p></div><div class="practice"><b>In practice</b><p>Matching a user’s contacts by comparing hashed values, rather than uploading the contact list as it stands: heavier engineering, much better privacy.</p></div></div>
         <a class="see" href="#story-chrome">The Chrome story →</a>
       </details>
 
@@ -148,7 +148,7 @@
 
       <details class="tech" data-group="contain">
         <summary><span class="grp">Contain by design</span><h3>The never list</h3><span class="gist">What the system must never do, written first and enforced by design.</span></summary>
-        <div class="pair"><div><b>The idea</b><p>A list of what a system must never do is shorter, clearer, and easier to test than a list of what it should do. Each line is then made true in code rather than left to an instruction.</p></div><div class="practice"><b>In practice</b><p>Job Scout never applies, replies, or contacts anyone on the user's behalf. The task app never writes back to its sources, never deletes, and never merges on its own.</p></div></div>
+        <div class="pair"><div><b>The idea</b><p>A list of what a system must never do is shorter, clearer, and easier to test than a list of what it should do. Each line is then made true in code rather than left to an instruction.</p></div><div class="practice"><b>In practice</b><p>Job Scout never applies, replies, or contacts anyone on the user’s behalf. The task app never writes back to its sources, never deletes, and never merges on its own.</p></div></div>
         <a class="see" href="../writing/write-the-never-list-first.html">Read: Write the never list first →</a>
       </details>
 
@@ -166,13 +166,13 @@
 
       <details class="tech" data-group="contain">
         <summary><span class="grp">Contain by design</span><h3>Text from strangers is data, never instructions</h3><span class="gist">Untrusted text is fenced off, cleaned, and capped before a model sees it.</span></summary>
-        <div class="pair"><div><b>The idea</b><p>A model cannot reliably tell its user's instructions from instructions hidden in what it reads. So untrusted text is marked as data, stripped of instruction-like lines, and limited in length.</p></div><div class="practice"><b>In practice</b><p>Every job advert and email Job Scout reads is treated this way, and anything removed is flagged for the user to see.</p></div></div>
+        <div class="pair"><div><b>The idea</b><p>A model cannot reliably tell its user’s instructions from instructions hidden in what it reads. So untrusted text is marked as data, stripped of instruction-like lines, and limited in length.</p></div><div class="practice"><b>In practice</b><p>Every job advert and email Job Scout reads is treated this way, and anything removed is flagged for the user to see.</p></div></div>
         <a class="see" href="../work/#job-scout">Job Scout case study →</a>
       </details>
 
       <details class="tech" data-group="contain">
         <summary><span class="grp">Contain by design</span><h3>Isolation and least privilege</h3><span class="gist">Each part gets only the access its job needs, and some data no AI ever reaches.</span></summary>
-        <div class="pair"><div><b>The idea</b><p>The less a component can see and do, the less harm a mistake or an attack can cause. Where untrusted content meets private data, the reader is isolated from everything else.</p></div><div class="practice"><b>In practice</b><p>Job Scout's mail access is read-only and its credentials are encrypted. Adverts and emails are read by a model on the local PC with no tools and no internet access. The task app reads every source read-only.</p></div></div>
+        <div class="pair"><div><b>The idea</b><p>The less a component can see and do, the less harm a mistake or an attack can cause. Where untrusted content meets private data, the reader is isolated from everything else.</p></div><div class="practice"><b>In practice</b><p>Job Scout’s mail access is read-only and its credentials are encrypted. Adverts and emails are read by a model on the local PC with no tools and no internet access. The task app reads every source read-only.</p></div></div>
         <a class="see" href="../work/#job-scout">Job Scout case study →</a>
       </details>
 
@@ -190,7 +190,7 @@
 
       <details class="tech" data-group="measure">
         <summary><span class="grp">Measure and test</span><h3>Relative signals over absolute thresholds</h3><span class="gist">When normal behaviour looks like harm, measure change rather than level.</span></summary>
-        <div class="pair"><div><b>The idea</b><p>A single score with a fixed threshold works only when normal use scores low. Where it does not, the signal is in the difference between people and in how fast things change.</p></div><div class="practice"><b>In practice</b><p>Bumble's proactive toxicity detection, which looked at the gap in toxicity between the two people in a conversation and how quickly it was rising, because flirting scores as toxic.</p></div></div>
+        <div class="pair"><div><b>The idea</b><p>A single score with a fixed threshold works only when normal use scores low. Where it does not, the signal is in the difference between people and in how fast things change.</p></div><div class="practice"><b>In practice</b><p>Bumble’s proactive toxicity detection, which looked at the gap in toxicity between the two people in a conversation and how quickly it was rising, because flirting scores as toxic.</p></div></div>
         <a class="see" href="#story-bumble">The Bumble story →</a>
       </details>
 
@@ -202,7 +202,7 @@
 
       <details class="tech" data-group="measure">
         <summary><span class="grp">Measure and test</span><h3>Red team and independent review</h3><span class="gist">Attack your own system, have it checked by something that did not build it, and set the bar first.</span></summary>
-        <div class="pair"><div><b>The idea</b><p>A builder grading its own work finds what it expects to find. Pass marks are set before the results are in, so a result cannot be argued with afterwards.</p></div><div class="practice"><b>In practice</b><p>Job Scout stopped all ten hostile inputs its red team tried and read 21 of 22 test adverts correctly. A separate agent reviews code it did not write, and every finding in the task app's QA pass was fixed with a test that failed first.</p></div></div>
+        <div class="pair"><div><b>The idea</b><p>A builder grading its own work finds what it expects to find. Pass marks are set before the results are in, so a result cannot be argued with afterwards.</p></div><div class="practice"><b>In practice</b><p>Job Scout stopped all ten hostile inputs its red team tried and read 21 of 22 test adverts correctly. A separate agent reviews code it did not write, and every finding in the task app’s QA pass was fixed with a test that failed first.</p></div></div>
         <a class="see" href="../writing/attack-it-first.html">Read: Attack it before anyone else does →</a>
       </details>
 
@@ -216,10 +216,10 @@
     <h2 class="title">Three stories behind the techniques.</h2>
     <div class="stories">
       <article class="story" id="story-chrome">
-        <div class="meta"><span class="tag">Google · Chrome Privacy</span><h3>The review every launch had to clear</h3><p>Launch review · the “yes, but” · privacy as a hygiene factor</p></div>
+        <div class="meta"><span class="tag">Google · Chrome Privacy</span><h3>The review every launch had to clear</h3><p>Launch review · the ‘yes, but’ · privacy as a hygiene factor</p></div>
         <div class="beats">
           <p><b>The problem.</b> Every Chrome launch had to pass a privacy review before it shipped. Engineers sat in the review alongside product, so it tested the design rather than the paperwork, and it returned one of three verdicts: yes; yes, but with required changes; or blocked. Teams could also come early, when they had spotted a risk themselves.</p>
-          <p><b>The tension.</b> The hardest calls were rarely about engineering. Blocking third-party cookies in Incognito was about two weeks of build. At Chrome's scale, though, it meant modelling the effect on advertising revenue from scratch, and months of competition-law review, because restricting a cookie that rival ad businesses depended on carried risks of its own.</p>
+          <p><b>The tension.</b> The hardest calls were rarely about engineering. Blocking third-party cookies in Incognito was about two weeks of build. At Chrome’s scale, though, it meant modelling the effect on advertising revenue from scratch, and months of competition-law review, because restricting a cookie that rival ad businesses depended on carried risks of its own.</p>
           <p><b>The decision.</b> It was held back, then shipped in 2020, once another major browser had made the same move and the change had become the industry norm.</p>
           <p class="lesson">Safety and privacy work is mostly the work around the build: the stakeholders, the money, and the law.</p>
         </div>
@@ -227,7 +227,7 @@
       <article class="story" id="story-bumble">
         <div class="meta"><span class="tag">Bumble · Safety &amp; Integrity</span><h3>When flirting looks like abuse</h3><p>Relative signals · both kinds of error · safety and quality as one problem</p></div>
         <div class="beats">
-          <p><b>The problem.</b> Bumble's first proactive safety feature was designed to step in while a conversation was turning, rather than after a report. It used a beta toxicity-scoring model from Google, which rates a message between 0 and 1.</p>
+          <p><b>The problem.</b> Bumble’s first proactive safety feature was designed to step in while a conversation was turning, rather than after a report. It used a beta toxicity-scoring model from Google, which rates a message between 0 and 1.</p>
           <p><b>The tension.</b> The obvious design, flagging anything above a threshold, fails on a dating app. People are meant to flirt and be direct, and flirting scores as toxic. Research also showed that much of the harm came from people unaware of how they were coming across, so the feature was as much about the quality of conversation as about safety.</p>
           <p><b>The decision.</b> Two relative signals replaced the absolute score: the gap in toxicity between the two people, and how quickly it was rising. Wrongly flagged messages could be disputed in the chat and went to human review; missed ones surfaced through user reports. A separate team working on conversation quality was brought together with the safety team, and the problem was tackled as one.</p>
           <p class="lesson">The right measure depends on what normal looks like for the people using the product.</p>
@@ -269,7 +269,7 @@
     <div class="riskcalc">
       <div class="riskcalc-toggles">
         <label class="rtoggle"><input type="checkbox" id="rk-data"><span class="rswitch"></span><span class="rlabel">Has access to private data</span></label>
-        <label class="rtoggle"><input type="checkbox" id="rk-content"><span class="rswitch"></span><span class="rlabel">Reads content it didn't write</span></label>
+        <label class="rtoggle"><input type="checkbox" id="rk-content"><span class="rswitch"></span><span class="rlabel">Reads content it didn’t write</span></label>
         <label class="rtoggle"><input type="checkbox" id="rk-act"><span class="rswitch"></span><span class="rlabel">Can act, or talk to the outside world</span></label>
       </div>
       <div class="risk-result">
