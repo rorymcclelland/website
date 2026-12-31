@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Private from whom? · Rory McClelland</title>
-<meta name="description" content="Why “I want privacy” is not yet a requirement, and the two questions that turn it into one.">
+<meta name="description" content="Why ‘I want privacy’ is not yet a requirement, and the two questions that turn it into one.">
 <meta name="author" content="Rory McClelland">
 <meta name="theme-color" content="#F3F5EE">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://mcclelland.info/writing/private-from-whom">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Private from whom? · Rory McClelland">
-<meta property="og:description" content="Why “I want privacy” is not yet a requirement, and the two questions that turn it into one.">
+<meta property="og:description" content="Why ‘I want privacy’ is not yet a requirement, and the two questions that turn it into one.">
 <meta property="og:url" content="https://mcclelland.info/writing/private-from-whom">
 <meta property="og:image" content="https://mcclelland.info/writing/img/private-from-whom.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,17 +40,17 @@
   <header class="post-head read">
     <div class="eyebrow">Writing · Privacy</div>
     <h1>Private from whom?</h1>
-    <p class="dek">Why “I want privacy” is not yet a requirement, and the two questions that turn it into one.</p>
+    <p class="dek">Why ‘I want privacy’ is not yet a requirement, and the two questions that turn it into one.</p>
     <div class="meta"><span><b>Rory McClelland</b></span><span>October 2026</span><span>4 min read</span></div>
   </header>
   <figure class="hero-fig"><svg viewBox="0 0 1200 630" role="img" aria-labelledby="h0t"><title id="h0t">A person at the centre of five rings, each ring a different party they might want privacy from: the next person on the device, the websites visited, the provider, anyone who can compel the provider, and the model.</title><rect class="s-bg" width="1200" height="630"/><circle class="k-gr" cx="838" cy="330" r="80" stroke-width="1.4" stroke-dasharray="3 7" stroke-linecap="round"/><circle class="k-gr" cx="838" cy="330" r="140" stroke-width="1.4" stroke-dasharray="3 7" stroke-linecap="round"/><circle class="k-acc" cx="838" cy="330" r="200" stroke-width="2.4" stroke-linecap="round"/><circle class="k-gr" cx="838" cy="330" r="260" stroke-width="1.4" stroke-dasharray="3 7" stroke-linecap="round"/><circle class="k-gr" cx="838" cy="330" r="318" stroke-width="1.4" stroke-dasharray="3 7" stroke-linecap="round"/><rect class="s-paper" x="700" y="235" width="275" height="30" rx="15"/><text class="t-lab s-ink" x="838" y="255" font-size="15.5" text-anchor="middle">the next person on the device</text><rect class="s-paper" x="739" y="175" width="198" height="30" rx="15"/><text class="t-lab s-ink" x="838" y="195" font-size="15.5" text-anchor="middle">the websites visited</text><rect class="s-hl" x="773" y="115" width="129" height="30" rx="15"/><text class="t-lab s-ink" x="838" y="135" font-size="15.5" text-anchor="middle">the provider</text><rect class="s-paper" x="679" y="55" width="318" height="30" rx="15"/><text class="t-lab s-ink" x="838" y="75" font-size="15.5" text-anchor="middle">anyone who can compel the provider</text><rect class="s-paper" x="687" y="7" width="301" height="30" rx="15"/><text class="t-lab s-ink" x="838" y="27" font-size="15.5" text-anchor="middle">the model, if it learns from you</text><circle class="s-ink" cx="838" cy="322" r="17"/><path class="s-ink" d="M806,370 C806,342 822,342 838,342 C854,342 870,342 870,370 Z"/><rect class="s-hl" x="56" y="290" width="392" height="30"/><text class="t-disp s-ink" x="60" y="240" font-size="72">private</text><text class="t-disp s-ink" x="60" y="314" font-size="72">from whom?</text><text class="t-note s-acc" x="62" y="430" font-size="25">each ring is a different design.</text><path class="k-acc" d="M400,422 C470,410 540,394 616,372" stroke-width="2" stroke-linecap="round"/><path class="k-acc" d="M600,366 L618,371 L608,386" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text class="t-lab s-gr" x="60" y="575" font-size="15" letter-spacing="1.2">MCCLELLAND.INFO · WRITING</text></svg></figure>
   <article class="read prose">
-    <p>I was Chrome's first privacy product manager at Google. The sentence I heard most often in that job, from users, researchers, and colleagues alike, was some version of "people want privacy". That is true, however on its own it tells you very little about what to build.</p>
+    <p>I was Chrome’s first privacy product manager at Google. The sentence I heard most often in that job, from users, researchers, and colleagues alike, was some version of ‘people want privacy’. That is true, however on its own it tells you very little about what to build.</p>
     <p>The lesson I took from that work, and still apply to everything I build with AI, is that privacy only becomes a requirement once two more questions have been answered. Private from whom? And whom is the person willing to trust to get it?</p>
 
     <h2>One feature, two opposite answers</h2>
-    <p>A problem from my time on Chrome shows why the questions matter.</p>
-    <p>When someone browses in Incognito and visits a site that uses Google's services, a cookie is set and a session can be opened on Google's servers. When the person closes their last Incognito window, Chrome deletes everything on the device, as promised. The server is never told. From its side, the session simply goes quiet and lives on until it expires, so a regular Incognito user can leave a long trail of orphaned sessions behind them.</p>
+    <p>I met this problem on Chrome, with Incognito mode.</p>
+    <p>When someone browses in Incognito and visits a site that uses Google’s services, a cookie is set and a session can be opened on Google’s servers. When the person closes their last Incognito window, Chrome deletes everything on the device, as promised. The server is never told. From its side, the session simply goes quiet and lives on until it expires, so a regular Incognito user can leave a long trail of orphaned sessions behind them.</p>
     <p>The obvious fix is for the browser to tell the server when an Incognito session ends, so the server can clean up after itself. Whether that is a privacy improvement depends entirely on whom the user is worried about.</p>
 
     <figure class="fig">
@@ -58,29 +58,29 @@
         <div class="stem"><small>The proposed fix</small>The browser tells the server when an Incognito session has ended</div>
         <div class="branches">
           <div class="br"><div class="who">Trusts Google, worries about a court order</div><div class="res">A privacy win</div><p>Google deletes the session straight away. Data that no longer exists cannot be handed over to anyone.</p></div>
-          <div class="br neg"><div class="who">Wants privacy from Google itself</div><div class="res">A privacy loss</div><p>One of Incognito's promises is that websites cannot tell you are using it. The signal tells the very party the user was trying to avoid.</p></div>
+          <div class="br neg"><div class="who">Wants privacy from Google itself</div><div class="res">A privacy loss</div><p>One of Incognito’s promises is that websites cannot tell you are using it. The signal tells the very party the user was trying to avoid.</p></div>
         </div>
       </div>
       <figcaption>The same code, and the opposite outcome, depending on whom the user fears.</figcaption>
     </figure>
 
-    <p>Then comes the question of the default. If you cannot tell which kind of user you have, the cautious choice is to leave the feature off and let people opt in. Very few people change a default, however, so an opt-in privacy feature protects very few people, and "we built it, but didn't turn it on" is a hard thing to announce. Legal, privacy, engineering, and communications each held a reasonable position, and the positions could not all be satisfied at once.</p>
+    <p>Then comes the question of the default. If you cannot tell which kind of user you have, the cautious choice is to leave the feature off and let people opt in. Very few people change a default, however, so an opt-in privacy feature protects very few people, and ‘we built it, but didn’t turn it on’ is a hard thing to announce. Legal, privacy, engineering, and communications each held a reasonable position, and the positions could not all be satisfied at once.</p>
 
     <h2>Why AI makes the question sharper</h2>
     <p class="aside">Each ring is a different design, built in a different part of the product.</p>
-    <p>An AI assistant holds far more than a browsing session. A single conversation might contain someone's health worries, their finances, and the names of their colleagues. "Private" could mean private from any of these:</p>
+    <p>An AI assistant holds far more than a browsing session. A single conversation might contain someone’s health worries, their finances, and the names of their colleagues. ‘Private’ could mean private from any of these:</p>
     <ul>
       <li>other people who use the same device or account;</li>
-      <li>the websites and services the assistant reaches on the person's behalf;</li>
+      <li>the websites and services the assistant reaches on the person’s behalf;</li>
       <li>the company providing the assistant, and anyone it shares data with;</li>
       <li>anyone who could later compel that company to hand data over;</li>
       <li>the model itself, if conversations are used to train future versions.</li>
     </ul>
-    <p>Protection from the person at the next desk is a question for the interface. Protection from the provider is a question of architecture: where the data is processed, and what is kept. Protection from a court order comes down to what exists to be handed over at all. A team that writes "the product must be private" in its requirements has not yet made any of these decisions.</p>
+    <p>Protection from the person at the next desk is a question for the interface. Protection from the provider is a question of architecture: where the data is processed, and what is kept. Protection from a court order comes down to what exists to be handed over at all. A team that writes ‘the product must be private’ in its requirements has not yet made any of these decisions.</p>
 
     <h2>How the question shaped a build of my own</h2>
-    <p>When I built Job Scout, an automated job search that runs every morning on my own mailbox, this was the first question I asked. I am willing to trust the cloud model that drafts my CVs with my own career notes. I was much less willing to send it other people's emails, or adverts written by strangers that might carry hidden instructions.</p>
-    <p>So the mailbox is read only by code on the local PC, which can read mail but cannot change or send anything. Adverts and replies are read by a small model that also runs on the local PC, with no tools and no internet access, and only a checked summary ever leaves the machine. The answer to "private from whom?" decided the architecture before any feature was designed.</p>
+    <p>When I built Job Scout, an automated job search that runs every morning on my own mailbox, this was the first question I asked. I am willing to trust the cloud model that drafts my CVs with my own career notes. I was much less willing to send it other people’s emails, or adverts written by strangers that might carry hidden instructions.</p>
+    <p>So the mailbox is read only by code on the local PC, which can read mail but cannot change or send anything. Adverts and replies are read by a small model that also runs on the local PC, with no tools and no internet access, and only a checked summary ever leaves the machine. The answer to ‘private from whom?’ decided the architecture before any feature was designed.</p>
 
     <h2>Three questions for any product team</h2>
     <ol>
@@ -88,7 +88,7 @@
       <li><strong>Whom will the user trust to get it?</strong> Every privacy feature asks the user to trust someone, even if that someone is only their own device.</li>
       <li><strong>What happens by default?</strong> For most users the default is the product. If the right default depends on which user you have, say so, and make the trade-off deliberately, with a named owner, written down where the next person can find it.</li>
     </ol>
-    <p>For most people, privacy is a hygiene factor. They will rarely choose a product because of it, but they will leave one that gets it wrong. That makes it easy to under-invest in and expensive to repair, and asking "private from whom?" early is the cheapest way I know of getting it right.</p>
+    <p>For most people, privacy is a hygiene factor. They will rarely choose a product because of it, but they will leave one that gets it wrong. That makes it easy to under-invest in and expensive to repair, and asking ‘private from whom?’ early is the cheapest way I know of getting it right.</p>
 
     <div class="after">
       <div class="who"><img src="../headshot-mono-light.jpg" alt=""><p>Rory McClelland leads product, with a background in privacy and user safety at Google Chrome and Bumble, and now builds with AI. <a href="../work/">See the work</a> or write to <a href="mailto:hello&#64;mcclelland&#46;info">hello&#64;mcclelland&#46;info</a>.</p></div>
@@ -101,7 +101,7 @@
   <div class="wrap">
     <div class="contact-card">
       <h2 class="title">Available for consulting engagements <span class="dim">and permanent roles leading AI-native transformation.</span></h2>
-      <p>The best way to get in touch is by email. I'm always happy to talk through a specific workflow, a rollout that's stalled somewhere along the way, or a question a security team has been asked with no deadline attached to it. I read and reply to email myself, usually within a day.</p>
+      <p>The best way to get in touch is by email. I’m always happy to talk through a specific workflow, a rollout that’s stalled somewhere along the way, or a question a security team has been asked with no deadline attached to it. I read and reply to email myself, usually within a day.</p>
       <div class="btns"><a class="btn primary" href="mailto:hello&#64;mcclelland&#46;info">hello&#64;mcclelland&#46;info</a><a class="btn" href="https://linkedin.com/in/rorymcclelland" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/rorymcclelland" target="_blank" rel="noopener">GitHub</a></div>
     </div>
   </div>
