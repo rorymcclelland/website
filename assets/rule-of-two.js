@@ -10,13 +10,13 @@
       guide = 'There is no meaningful exposure from this particular combination, which, admittedly, makes it the less interesting case. Tick a box above to see how that changes.';
     } else if (data && !content && !act) {
       classKey = 'A';
-      guide = 'This is Class A: internal only. Private data goes in, the output goes to a person, and nothing comes in from outside. It is reasonable to proceed here, once permissions have been properly tidied up.';
+      guide = 'Internal only. Private data goes in, the output goes to a person, and nothing comes in from outside. It is reasonable to proceed here, once permissions have been properly tidied up.';
     } else if (!data && content && !act) {
       classKey = 'B';
-      guide = 'This is Class B: outside content, but no power to act on it. It is reasonable to proceed once a model with no tools of its own reads the content and passes back labels, never instructions.';
+      guide = 'Outside content, but no power to act on it. It is reasonable to proceed once a model with no tools of its own reads the content and passes back labels, never instructions.';
     } else if (data && content && act) {
       classKey = 'C';
-      guide = 'This is Class C: all three properties at once, and the one that deserves real caution. Proceed only once containment has been built and properly tested, a human gate has been placed in front of anything irreversible, and the decision to proceed has been made explicitly, rather than by default.';
+      guide = 'All three properties at once: the combination that deserves real caution. Proceed only once containment has been built and properly tested, a human gate has been placed in front of anything irreversible, and the decision to proceed has been made explicitly, rather than by default.';
     } else if (data && !content && act) {
       guide = 'The system can see private data and act on it, but never reads anything it hasn’t produced itself. It is reasonable to proceed within a clearly defined envelope. However, the moment it starts reading anything external, it should be redesigned as the all-three case above.';
     } else if (!data && content && act) {

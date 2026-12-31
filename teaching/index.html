@@ -114,7 +114,7 @@
   <div class="wrap">
     <div class="eyebrow">03 · A sample programme</div>
     <h2 class="title">Twelve weeks, from first idea to something real, whoever is building it.</h2>
-    <p class="lede">The programme follows the same five-stage method I use with businesses, adapted to who it’s for: a curious student, someone newly responsible for a workflow at work, or a senior leader who needs to direct AI safely rather than write the code themselves. Each stage ends with something tangible, and each one adds a safety or governance habit. Choose who it’s for to see how the programme changes.</p>
+    <p class="lede">The programme follows the same guardrails-first approach I use on my own builds, adapted to who it’s for: a curious student, someone newly responsible for a workflow at work, or a senior leader who needs to direct AI safely rather than write the code themselves. Each stage ends with something tangible, and each one adds a safety or governance habit. Choose who it’s for to see how the programme changes.</p>
 
     <div class="pillbar" role="group" aria-label="Choose who the programme is for">
       <button type="button" class="pill" data-track="student" aria-pressed="true">A student</button>
@@ -150,7 +150,7 @@
 
     <div class="checker">
       <h3>Before you launch: a quick check</h3>
-      <p>A simplified version of the risk check I use with businesses. Tick what applies to the project.</p>
+      <p>A simplified version of the risk check I use on my own builds. Tick what applies to the project.</p>
       <div class="toggles">
         <label class="tg"><input type="checkbox" id="ck-data"><span class="sw"></span><span class="l">It collects personal information</span></label>
         <label class="tg"><input type="checkbox" id="ck-talk"><span class="sw"></span><span class="l">Users can message or post to each other</span></label>
@@ -210,7 +210,7 @@
       safe:'What never goes into an AI tool: names, addresses, passwords, photos of friends.',
       ex:{ student:'A browser game idea based on something they already love playing, with what makes it fun written down before anything is built.',
            team:'A backlog of small, repetitive tasks on the team, narrowed down to the one costing the most time for the least judgement.',
-           leader:'A function’s workflows mapped and ranked by value and risk, with one picked as the first pilot and the rest parked for later.' } },
+           leader:'A handful of problems in one function written down with the evidence for each, and one picked as the first pilot.' } },
     { id:'choose', weeks:'Week 3', name:'Choose',
       q:'Which idea goes first, and why that one?',
       learn:'A simple scoring method, and deciding exactly who the user is.',
@@ -242,7 +242,7 @@
       safe:'Looking after users: handling problems they report, and deleting data that is no longer needed.',
       ex:{ student:'Play data used to find the level that is too hard, and a second level planned.',
            team:'Usage and feedback turned into a short list of fixes, ranked the same way as the original idea was.',
-           leader:'One pilot’s result turned into a simple, reusable way to choose and greenlight the next one.' } }
+           leader:'One pilot’s result, and what it taught the team, used to choose the next one.' } }
   ];
   var state = { track:'student', stage:0 };
   function $(id){ return document.getElementById(id); }

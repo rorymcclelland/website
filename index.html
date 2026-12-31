@@ -69,52 +69,49 @@ var h=(location.hash||'').slice(1);if(m[h])location.replace(m[h]+(h==='case-stud
   </aside>
 
   <article class="card hot c7">
-    <h2 class="ct">Five stages, four decision gates</h2>
-    <p>Each stage answers one question and produces something a leadership team can decide on. Nothing moves forward without passing its gate, so the programme can stop cheaply at any point.</p>
+    <h2 class="ct">Six steps, guardrails first</h2>
+    <p>Each step leaves something in writing that a leadership team or a security team can check, and a review sits between them, so the work can stop cheaply at any point.</p>
     <div class="viz">
-      <div class="steps" role="img" aria-label="The five stages: Map and Rank are done, Prove is the current stage, Operationalise and Scale are still to come. A gate sits before each stage after the first.">
-        <div class="st done"><span class="nd"></span><span class="lb">Map</span></div>
-        <div class="st done"><span class="gate ok"></span><span class="nd"></span><span class="lb">Rank</span></div>
-        <div class="st now"><span class="gate ok"></span><span class="nd"></span><span class="lb">Prove</span></div>
-        <div class="st"><span class="gate"></span><span class="nd"></span><span class="lb">Operationalise</span></div>
-        <div class="st"><span class="gate"></span><span class="nd"></span><span class="lb">Scale</span></div>
+      <div class="steps six" role="img" aria-label="The six steps: start from the problem, write the never list, draw the data boundaries, set the bar, attack it, and hand over authority on evidence. The first step is done and the second is current.">
+        <div class="st done"><span class="nd"></span><span class="lb">Problem</span></div>
+        <div class="st now"><span class="nd"></span><span class="lb">Never list</span></div>
+        <div class="st"><span class="nd"></span><span class="lb">Data</span></div>
+        <div class="st"><span class="nd"></span><span class="lb">The bar</span></div>
+        <div class="st"><span class="nd"></span><span class="lb">Attack</span></div>
+        <div class="st"><span class="nd"></span><span class="lb">Authority</span></div>
       </div>
-      <div class="call"><span class="mono">Prove asks: does it work on our data, in our environment?</span><div class="big">Gate: go or no-go to production.</div></div>
+      <div class="call"><span class="mono">Step 2 asks: what must this system never do, and what would stop it?</span><div class="big">Every line enforced by code or permissions.</div></div>
       <a class="more" href="method/">Read the full method</a>
     </div>
   </article>
 
   <article class="card c5">
-    <h2 class="ct">Where it runs, and what it may touch</h2>
-    <p>Two different questions that tend to get answered as one. Where it runs decides who can see the data. What it may touch decides what the system is allowed near.</p>
+    <h2 class="ct">A never list, in practice</h2>
+    <p>Each line says where it is enforced. If the only answer is ‘in the prompt’, the line is not finished yet. These are from Job Scout.</p>
     <div class="viz">
-      <div class="mx" role="img" aria-label="Matrix of data sensitivity against deployment type. Public data can proceed everywhere. Customer personal data is avoided everywhere except own agents in their own tenant, which is conditional.">
-        <span></span><span class="mono ch">In-suite</span><span class="mono ch">Assistant</span><span class="mono ch">Vendor API</span><span class="mono ch">Own tenant</span><span class="mono ch">Self-hosted</span>
-        <span class="mono">Public</span><i class="c p"></i><i class="c p"></i><i class="c p"></i><i class="c p"></i><i class="c p"></i>
-        <span class="mono">General internal</span><i class="c p"></i><i class="c p"></i><i class="c p"></i><i class="c p"></i><i class="c q"></i>
-        <span class="mono">Confidential business</span><i class="c q"></i><i class="c q"></i><i class="c p"></i><i class="c p"></i><i class="c a"></i>
-        <span class="mono">Employee personal</span><i class="c a"></i><i class="c q"></i><i class="c q"></i><i class="c p"></i><i class="c a"></i>
-        <span class="mono">Customer personal</span><i class="c a"></i><i class="c a"></i><i class="c a"></i><i class="c q"></i><i class="c a"></i>
+      <div class="nl" role="table" aria-label="Part of Job Scout's never list and where each line is enforced">
+        <span class="mono">never send</span><span>No send capability exists</span>
+        <span class="mono">never obey an advert</span><span>Read by a local model with no tools</span>
+        <span class="mono">never invent a salary</span><span>Code keeps only the advert’s own words</span>
+        <span class="mono">never change the rules</span><span>Settings no AI can write to</span>
       </div>
-      <div class="lg"><span><i class="c p"></i>Proceed</span><span><i class="c q"></i>Conditional</span><span><i class="c a"></i>Avoid</span></div>
-      <a class="more" href="method/#deployment-exposure">How the matrix works</a>
+      <a class="more" href="writing/write-the-never-list-first.html">Write the never list first</a>
     </div>
   </article>
 
   <article class="card c4">
-    <h2 class="ct">Earning autonomy</h2>
-    <p>Capability and risk rise together, on the same dial. The job is to turn it one step at a time, on the strength of the evidence.</p>
+    <h2 class="ct">Authority, earned</h2>
+    <p>A new system reads first. It suggests before it acts, and its limits widen only when the measurements support it.</p>
     <div class="viz lv">
-      <span class="mono">1 Watch</span><i style="width:25%;opacity:.45"></i>
-      <span class="mono">2 Recommend</span><i style="width:50%;opacity:.65"></i>
-      <span class="mono">3 Act, bounded</span><i style="width:75%;opacity:.85"></i>
-      <span class="mono">4 Widen on evidence</span><i style="width:100%"></i>
+      <span class="mono">1 Read only</span><i style="width:33%;opacity:.5"></i>
+      <span class="mono">2 Suggest</span><i style="width:66%;opacity:.75"></i>
+      <span class="mono">3 Act within limits</span><i style="width:100%"></i>
     </div>
   </article>
 
   <article class="card c4" id="r2">
     <h2 class="ct">The Rule of Two</h2>
-    <p>Is this safe to run unattended? Tick the properties a piece of work would have.</p>
+    <p>Is this safe to leave running? Tick the properties a piece of work would have.</p>
     <div class="viz" style="display:flex;flex-direction:column;gap:10px">
       <button type="button" class="tg" data-k="data" aria-pressed="true"><span class="bx"></span>Private data</button>
       <button type="button" class="tg" data-k="content" aria-pressed="true"><span class="bx"></span>Untrusted content</button>
@@ -125,18 +122,14 @@ var h=(location.hash||'').slice(1);if(m[h])location.replace(m[h]+(h==='case-stud
   </article>
 
   <article class="card c4">
-    <h2 class="ct">Rank before you build</h2>
-    <p>A weighted scorecard picks the first workflow and holds the rest for a later wave. The scores are from the financial services example on the method page.</p>
+    <h2 class="ct">Set the bar first</h2>
+    <p>Pass marks are agreed before anything runs, so a miss stays visible. In RFI Respond’s first retrieval sprint, the near-miss bar was missed, and it became a decision record and a new check.</p>
     <div class="viz">
-      <div class="bars" role="img" aria-label="Scorecard: the chosen workflow scores 55 of 65, the one held back 34 of 65.">
-        <span class="mono">Business value</span><span class="tr"><i style="width:100%"></i><i style="width:100%"></i></span>
-        <span class="mono">Confidence</span><span class="tr"><i style="width:80%"></i><i style="width:40%"></i></span>
-        <span class="mono">Reuse</span><span class="tr"><i style="width:100%"></i><i style="width:40%"></i></span>
-        <span class="mono">Effort (inverted)</span><span class="tr"><i style="width:60%"></i><i style="width:40%"></i></span>
-        <span class="mono">Risk (inverted)</span><span class="tr"><i style="width:80%"></i><i style="width:20%"></i></span>
-        <span class="mono">Adoption</span><span class="tr"><i style="width:80%"></i><i style="width:60%"></i></span>
+      <div class="bars" role="img" aria-label="Results against bars set in advance: English retrieval 98 percent against a bar of 90, a pass; near misses kept below the no-good-match floor 35.3 percent against a bar of 80, a miss.">
+        <span class="mono">English retrieval</span><span class="tr"><i style="width:98%"></i><i style="width:90%"></i></span>
+        <span class="mono">Near misses held back</span><span class="tr"><i style="width:35.3%"></i><i style="width:80%"></i></span>
       </div>
-      <div class="tot"><span class="a">chosen <b>55 / 65</b></span><span>held back <b>34 / 65</b></span></div>
+      <div class="tot"><span class="a"><b>result</b></span><span><b>bar set first</b></span></div>
     </div>
   </article>
 </section>

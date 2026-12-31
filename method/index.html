@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The method: redesigning a business around AI · Rory McClelland</title>
-<meta name="description" content="A method for redesigning work around AI: five stages from mapping to scale, four levels of autonomy, deployment options by data sensitivity, and the Rule of Two.">
+<title>The method: guardrails first · Rory McClelland</title>
+<meta name="description" content="A guardrails-first method for bringing AI into real work: start from the problem, write the never list, draw the data boundaries, set the bar, attack it, and hand over authority on evidence.">
 <meta name="theme-color" content="#F3F5EE">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -14,12 +14,12 @@
 <meta property="og:url" content="https://mcclelland.info/method/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rory McClelland">
-<meta property="og:title" content="The method: redesigning a business around AI · Rory McClelland">
-<meta property="og:description" content="A method for redesigning work around AI: five stages from mapping to scale, four levels of autonomy, deployment options by data sensitivity, and the Rule of Two.">
+<meta property="og:title" content="The method: guardrails first · Rory McClelland">
+<meta property="og:description" content="A guardrails-first method for bringing AI into real work: start from the problem, write the never list, draw the data boundaries, set the bar, attack it, and hand over authority on evidence.">
 <meta property="og:image" content="https://mcclelland.info/headshot.jpg">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="The method: redesigning a business around AI · Rory McClelland">
-<meta name="twitter:description" content="A method for redesigning work around AI: five stages from mapping to scale, four levels of autonomy, deployment options by data sensitivity, and the Rule of Two.">
+<meta name="twitter:title" content="The method: guardrails first · Rory McClelland">
+<meta name="twitter:description" content="A guardrails-first method for bringing AI into real work: start from the problem, write the never list, draw the data boundaries, set the bar, attack it, and hand over authority on evidence.">
 <meta name="twitter:image" content="https://mcclelland.info/headshot.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="../assets/site.css">
@@ -41,301 +41,164 @@
 <section id="method">
   <div class="wrap">
     <div class="eyebrow">The method</div>
-    <h1 class="title">Redesigning a business around AI</h1>
-    <p class="lede">Most organisations arrive at AI in much the same way. A few people start using an assistant on their own initiative, one or two get rather good at it, and licences are bought more widely. A dashboard shows adoption climbing, and everyone takes some comfort from that. Eighteen months later, the company often works much as it did before, because the tools have changed and the work itself has not. What follows is a method for changing the work. It starts with the problem the business is trying to solve, before any workflow is chosen.</p>
-    <p class="method-premise">Adopting AI tools changes what people use. Redesigning the work around AI changes what a company can do, and that is the part that shows up in the numbers.</p>
+    <h1 class="title">Guardrails first: how I bring AI into real work</h1>
+    <p class="lede">Most AI projects start with everything the system will be able to do. I start with the problem, and with what the system must never do. The method below comes from my own builds (Job Scout, RFI Respond, Studio, and a task app) and from running the privacy review every Chrome launch had to clear. Each step leaves something in writing that a leadership team, a security team, or the next builder can check.</p>
+    <p class="method-premise">The model is rarely what makes an AI system safe to rely on. The decisions around it are, and most of them are cheapest to make before the build starts.</p>
 
     <ol class="m-toc" aria-label="On this page">
-      <li><a href="#engine">The engine</a></li>
-      <li><a href="#practice">The practice</a></li>
-      <li><a href="#autonomy">Earning autonomy</a></li>
-      <li><a href="#deployment-exposure">Deployment and exposure</a></li>
+      <li><a href="#steps">The six steps</a></li>
+      <li><a href="#review">The launch review</a></li>
       <li><a href="#rule-of-two">The Rule of Two</a></li>
       <li><a href="#principles">Principles</a></li>
       <li><a href="../build/">The build →</a></li>
     </ol>
   </div>
 
-  <div class="m-lens" id="industryLens">
-    <div class="m-lens-inner">
-      <span class="m-lens-label">Examples shown for</span>
-      <div class="industry-bar" role="group" aria-label="Choose an industry for the examples">
-        <button type="button" class="ipill active" data-industry="fs" aria-pressed="true"><span class="long">Financial services</span><span class="short">Finance</span></button>
-        <button type="button" class="ipill" data-industry="prof" aria-pressed="false"><span class="long">Professional services</span><span class="short">Prof.</span></button>
-        <button type="button" class="ipill" data-industry="travel" aria-pressed="false"><span class="long">Travel &amp; hospitality</span><span class="short">Travel</span></button>
-        <button type="button" class="ipill" data-industry="retail" aria-pressed="false"><span class="long">Retail &amp; leisure</span><span class="short">Retail</span></button>
-      </div>
-    </div>
-  </div>
-
   <div class="wrap">
 
-    <div class="m-part" id="engine">
+    <div class="m-part" id="steps">
       <div class="m-part-head">
         <span class="m-part-num">01</span>
-        <h2>The engine: five stages, four decision gates</h2>
-        <p>Each stage answers one question and produces something a leadership team can decide on. Nothing moves forward without passing its gate, so the programme can stop cheaply at any point. Switch industry above to see how each stage tends to play out.</p>
+        <h2>Six steps, each with something to show for it</h2>
+        <p>The steps run in order for a new system, and again, more briefly, for any significant change. Each one produces a short written output, and the examples come from my own builds.</p>
       </div>
 
       <div class="m-stages">
         <article class="m-stage">
           <span class="m-dot">01</span>
           <div>
-            <h3>Map</h3>
-            <p class="m-q">What are we trying to solve, where could AI help, and what’s it worth?</p>
+            <h3>Start from the problem</h3>
+            <p class="m-q">What is the problem, who has it, and how would we know it had gone?</p>
             <dl class="m-meta">
-              <div><dt>Produces</dt><dd>A one-page problem statement, and a longlist of candidate workflows tied to it, each with a baseline and a rough value.</dd></div>
-              <div class="gate"><dt>Gate</dt><dd>Is there anything here worth a pilot?</dd></div>
+              <div><dt>Produces</dt><dd>A one-page problem statement: the problem, the evidence for it, who it matters to, and the measure that would show it had gone.</dd></div>
+              <div class="gate"><dt>Before moving on</dt><dd>Is there evidence the problem is real, and a baseline to measure against?</dd></div>
             </dl>
           </div>
           <div class="m-body">
-            <div class="m-fig m-frame">
-              <p class="m-fig-cap"><span>Start above the workflow</span><span>Agreed before the longlist</span></p>
-              <p class="m-frame-lead">Before any workflow is listed, the following are agreed with the leadership team:</p>
-              <ul class="m-frame-qs">
-                <li>What is the business trying to achieve this year, and what is in the way?</li>
-                <li>Who is on the receiving end (a customer or a colleague), and what are they trying to get done?</li>
-                <li>How would we know the problem had gone, whatever the solution turned out to be?</li>
-              </ul>
-              <p class="m-frame-out">The answers are written down as a one-page problem statement. Every workflow on the longlist is then tied to it, and a workflow that cannot be tied to it is left off.</p>
-            </div>
             <div class="m-fig">
-              <p class="m-fig-cap"><span>Five lenses for finding the work</span><span>Lit up for <span class="ind-label">financial services</span></span></p>
-              <div class="lenses-grid">
-                <div class="lens" data-ind="prof"><b>Coordination tax</b>Where time goes on work about work, rather than the work itself.</div>
-                <div class="lens" data-ind=""><b>Context assembly tax</b>What has to be gathered before real work can start.</div>
-                <div class="lens" data-ind="fs"><b>Judgement bottleneck</b>Whose desk everything unusual lands on.</div>
-                <div class="lens" data-ind="fs travel"><b>The queue</b>Processes with a lead time the business complains about.</div>
-                <div class="lens" data-ind="retail"><b>The thing we can’t do at all</b>What’s never attempted because it would take too many people.</div>
-              </div>
+              <p class="m-fig-cap"><span>Context first, then goals</span><span><a href="../writing/goals-follow-the-view.html">Goals follow the view →</a></span></p>
+              <p>What a person can see of the business tends to decide the goals they are able to write. So the first job is to give everyone the same view: what customers are saying, the few numbers that matter, and why past decisions were made. A solution, AI or otherwise, is worth discussing only once the problem is written down.</p>
             </div>
-            <div class="m-example"><b>In practice: <span class="ind-label">financial services</span></b><p class="ind-text" data-stage="map"></p></div>
+            <div class="m-example"><b>In practice: Job Scout</b><p>The job was written down before anything was built: run a senior job search in 30 minutes a morning. Its two measures were relevant roles found per day, and applications actually made.</p></div>
           </div>
         </article>
 
         <article class="m-stage">
           <span class="m-dot">02</span>
           <div>
-            <h3>Rank</h3>
-            <p class="m-q">What do we do first, and why that?</p>
+            <h3>Write the never list</h3>
+            <p class="m-q">What must this system never do, and what would stop it?</p>
             <dl class="m-meta">
-              <div><dt>Produces</dt><dd>A scored shortlist, one chosen workflow, a locked baseline.</dd></div>
-              <div class="gate"><dt>Gate</dt><dd>Do we fund the pilot?</dd></div>
+              <div><dt>Produces</dt><dd>A short list of what the system must never do, with where each line is enforced and who may switch it off.</dd></div>
+              <div class="gate"><dt>Before moving on</dt><dd>Is every line enforced by code, permissions, or design, and by more than an instruction to the model?</dd></div>
             </dl>
           </div>
           <div class="m-body">
             <div class="m-fig">
-              <p class="m-fig-cap"><span>Weighted scorecard, illustrative scores</span><span class="ind-label">financial services</span></p>
-              <div class="m-rank" id="rankFig"></div>
+              <p class="m-fig-cap"><span>A request, or a control</span><span><a href="../writing/write-the-never-list-first.html">Write the never list first →</a></span></p>
+              <p>A rule in a prompt is a request to the model. A rule in the code, the permissions, or the infrastructure is a control. Each line of the list gets two more columns: where it is enforced, and who can switch it off. A line whose only answer is ‘in the prompt’ goes to the top of the backlog.</p>
             </div>
-            <div class="m-example"><b>In practice: <span class="ind-label">financial services</span></b><p class="ind-text" data-stage="rank"></p></div>
+            <div class="m-example"><b>In practice: Job Scout</b><p>Four lines: never apply for a role, never reply to or follow up any message, never edit my LinkedIn profile or a sent document, and never share the board or change the rules. No part of the system has a tool that can send anything, so the first two hold whatever the model is told.</p></div>
           </div>
         </article>
 
         <article class="m-stage">
           <span class="m-dot">03</span>
           <div>
-            <h3>Prove</h3>
-            <p class="m-q">Does it work on our data, in our environment?</p>
+            <h3>Draw the data boundaries</h3>
+            <p class="m-q">Private from whom, and which part of the system may see which data?</p>
             <dl class="m-meta">
-              <div><dt>Produces</dt><dd>A working system on a contained slice, measured against the baseline, plus a named reusable core.</dd></div>
-              <div class="gate"><dt>Gate</dt><dd>Go or no-go to production.</dd></div>
+              <div><dt>Produces</dt><dd>A table of each kind of data: which part may see it, where it is processed, and how long it is kept.</dd></div>
+              <div class="gate"><dt>Before moving on</dt><dd>Does the most sensitive data reach only the parts that need it, and does anything that reads text from strangers hold nothing worth stealing?</dd></div>
             </dl>
           </div>
           <div class="m-body">
             <div class="m-fig">
-              <p class="m-fig-cap"><span>A typical four-week pilot: two streams side by side</span></p>
-              <div class="tmini-row-label">Discovery &amp; validation</div>
-              <div class="timeline-mini">
-                <div class="tmini-cell"><span class="tw">Week 1</span>Scope, baseline, define the split between person and system.</div>
-                <div class="tmini-cell"><span class="tw">Week 2</span>Expert review of v1 against held-out examples.</div>
-                <div class="tmini-cell"><span class="tw">Week 3</span>Validate v2 against held-out data; exceptions aggregated.</div>
-                <div class="tmini-cell"><span class="tw">Week 4</span>Final validation; analysis and a scaling read.</div>
-              </div>
-              <div class="tmini-row-label second">Build</div>
-              <div class="timeline-mini">
-                <div class="tmini-cell"><span class="tw">Week 1</span>Environment set up; baseline and test cases established.</div>
-                <div class="tmini-cell"><span class="tw">Week 2</span>Build v1, then fold feedback into v1.1.</div>
-                <div class="tmini-cell"><span class="tw">Week 3</span>Iteration sprint: logic, triage, decision trace.</div>
-                <div class="tmini-cell"><span class="tw">Week 4</span>Harden the prototype for a board-ready demo.</div>
-              </div>
+              <p class="m-fig-cap"><span>Two questions in one word</span><span><a href="../writing/private-from-whom.html">Private from whom? →</a></span></p>
+              <p>‘I want privacy’ becomes a requirement once it says whom the person wants privacy from, and whom they are willing to trust to get it. Where a model runs decides who can see the data and what it costs. Holding a model’s weights gives you control of the model, however where the data goes is a separate decision, made step by step.</p>
             </div>
-            <div class="m-example"><b>In practice: <span class="ind-label">financial services</span></b><p class="ind-text" data-stage="prove"></p></div>
+            <div class="m-example"><b>In practice: Job Scout</b><p>My mailbox is read only by code on the local PC. Adverts and replies, written by strangers, are read by a small model on the same PC with no tools and no internet access, and only a checked summary goes to the cloud.</p></div>
           </div>
         </article>
 
         <article class="m-stage">
           <span class="m-dot">04</span>
           <div>
-            <h3>Operationalise</h3>
-            <p class="m-q">Can it run in production, safely, without us watching?</p>
+            <h3>Set the bar, then build</h3>
+            <p class="m-q">What does good look like, and how will we know before anyone sees a result?</p>
             <dl class="m-meta">
-              <div><dt>Produces</dt><dd>A production workflow with an owner, authority, evaluation, monitoring, and an off switch.</dd></div>
-              <div class="gate"><dt>Gate</dt><dd>Do we extend to the next domain?</dd></div>
+              <div><dt>Produces</dt><dd>Numbered test cases (normal, edge, failure, and hostile), pass marks agreed before anything runs, and a measure of how long a person spends checking each output.</dd></div>
+              <div class="gate"><dt>Before moving on</dt><dd>Are the bars written down, and does the success rate beat the cost of checking the work?</dd></div>
             </dl>
           </div>
           <div class="m-body">
             <div class="m-fig">
-              <p class="m-fig-cap"><span>Readiness checklist</span><span>Where <span class="ind-label">financial services</span> tends to focus</span></p>
-              <div class="ops-check">
-                <div class="opsgroup"><b>Identity &amp; authority</b><ul><li data-ind="">Named human owner, explicit authority level</li><li data-ind="prof">Least-privilege access, its own identity</li><li data-ind="travel retail">A tested way to suspend, revoke, and roll back</li></ul></div>
-                <div class="opsgroup"><b>Evaluation &amp; observability</b><ul><li data-ind="fs">An evaluation set that gates every change</li><li data-ind="prof">Full traces of every run, retained</li><li data-ind="fs prof">Live metrics and regression alerting</li></ul></div>
-                <div class="opsgroup"><b>Operational ownership</b><ul><li data-ind="travel retail">A named owning function, not the build team</li><li data-ind="travel">A documented exception process, owned by a person</li><li data-ind="">A deliberate retirement path</li></ul></div>
-              </div>
+              <p class="m-fig-cap"><span>The spec is the product</span><span><a href="../writing/the-spec-is-the-product.html">The spec is the product now →</a></span></p>
+              <p>When an agent does the building, the spec is the only thing its output can be checked against. A pass mark set first means a disappointing result cannot be argued away, and timing the review shows whether the agent saves work or simply moves it to the person checking.</p>
             </div>
-            <div class="m-example"><b>In practice: <span class="ind-label">financial services</span></b><p class="ind-text" data-stage="operationalise"></p></div>
+            <div class="m-example"><b>In practice: RFI Respond</b><p>The bars for its first retrieval sprint were agreed before anything ran. When one measure came in below its bar, the miss was visible because it was in writing, and it became a decision record and a new check in the next sprint.</p></div>
           </div>
         </article>
 
         <article class="m-stage">
           <span class="m-dot">05</span>
           <div>
-            <h3>Scale</h3>
-            <p class="m-q">How does the next one get cheaper?</p>
+            <h3>Attack it</h3>
+            <p class="m-q">How would this fail, and does it ever stop the right thing?</p>
             <dl class="m-meta">
-              <div><dt>Produces</dt><dd>A reused foundation, a growing component library, internal teams building on it.</dd></div>
-              <div class="gate"><dt>Gate</dt><dd>Ongoing, reviewed on value delivered, never on time elapsed.</dd></div>
+              <div><dt>Produces</dt><dd>A red team of hostile inputs run through the real system, an independent review by something that did not build it, and a count of both kinds of error.</dd></div>
+              <div class="gate"><dt>Before moving on</dt><dd>Did the safeguards hold, and has every bug found become a backlog item with an owner?</dd></div>
             </dl>
           </div>
           <div class="m-body">
             <div class="m-fig">
-              <p class="m-fig-cap"><span>Relative build cost of each new workflow</span><span class="ind-label">financial services</span></p>
-              <div class="reuse-bars">
-                <div class="rbar-track"><div class="rbar" style="height:100%"></div></div>
-                <div class="rbar-track"><div class="rbar" style="height:55%"></div></div>
-                <div class="rbar-track"><div class="rbar" style="height:32%"></div></div>
-                <div class="rbar-track"><div class="rbar" style="height:18%"></div></div>
-                <span class="wf" data-i="0"></span><span class="wf" data-i="1"></span><span class="wf" data-i="2"></span><span class="wf" data-i="3"></span>
-                <span class="sub">Full foundation</span><span class="sub">Reuses most of it</span><span class="sub">Mostly domain logic</span><span class="sub">Your own team builds it</span>
-              </div>
+              <p class="m-fig-cap"><span>Both kinds of error</span><span><a href="../writing/attack-it-first.html">Attack it before anyone else does →</a></span></p>
+              <p>A builder tests the cases they thought of. A red team brings different assumptions, and is pleased when something breaks. What a safeguard wrongly blocks is counted as carefully as what it lets through, because that cost tends to land on people who cannot see why.</p>
             </div>
-            <div class="m-example"><b>In practice: <span class="ind-label">financial services</span></b><p class="ind-text" data-stage="scale"></p></div>
+            <div class="m-example"><b>In practice: Job Scout</b><p>Ten hostile, made-up inputs go through the real system every quarter. In the first exercise all ten were stopped, and the exercise still found four genuine bugs, each logged and then fixed or scheduled.</p></div>
+          </div>
+        </article>
+
+        <article class="m-stage">
+          <span class="m-dot">06</span>
+          <div>
+            <h3>Hand over authority on evidence</h3>
+            <p class="m-q">What may it do on its own, and how would we know, stop it, and put things right?</p>
+            <dl class="m-meta">
+              <div><dt>Produces</dt><dd>A stated level of authority for each action, a tested off switch, a record of every run, and a page on what happens if it goes wrong.</dd></div>
+              <div class="gate"><dt>Before moving on</dt><dd>Has the off switch been tested on a live run, and is each widening of authority backed by measured results?</dd></div>
+            </dl>
+          </div>
+          <div class="m-body">
+            <div class="m-fig">
+              <p class="m-fig-cap"><span>Read-only first</span><span><a href="../writing/rogue-agent-runbook.html">When ‘rogue agent’ becomes an incident category →</a></span></p>
+              <p>A new system starts by reading. It then suggests, and a person confirms. It acts on its own only within set limits, those limits widen only when the measurements support it, and an incident steps it back. The off switch, the caps, and the run records are built before the first unattended run, when they cost least.</p>
+            </div>
+            <div class="m-example"><b>In practice: Job Scout</b><p>It may suggest moving a card on my board, with Confirm and Dismiss, but cannot move one itself until I have graded its reply reader against my own judgement. A pause switch stops every scheduled step, and I tested it on a live morning.</p></div>
           </div>
         </article>
       </div>
     </div>
 
-    <div class="m-part" id="practice">
+    <div class="m-part" id="review">
       <div class="m-part-head">
         <span class="m-part-num">02</span>
-        <h2>The practice: how people work day to day</h2>
-        <p>While the engine rebuilds workflows, people’s own use of AI has to grow alongside it. Three levels describe that, and most of an organisation should end up at the second.</p>
+        <h2>The launch review: yes, yes with changes, or not yet</h2>
+        <p>Between the steps sits a review, modelled on the privacy review I ran at Google Chrome. People who did not build the system read the written outputs and return one of three verdicts. Engineers sit in it, so it tests the design itself, and the middle verdict makes it a design partner as well as a gate.</p>
       </div>
-      <div class="rungs">
-        <div class="rung">
-          <div class="r">L1 · Assisted</div>
-          <h4>The starting line</h4>
-          <p>Here, the AI produces a first draft and the person edits it, which gives people something to argue with instead of a blank page. Everyone in the organisation should reach a confident L1 fairly quickly.</p>
-        </div>
-        <div class="rung">
-          <div class="r">L2 · Delegated</div>
-          <h4>Where most people should live</h4>
-          <p>Whole tasks are handed over and reviewed afterwards, from within a saved workspace that already has the right context loaded into it. It’s here that most of the model’s mistakes tend to get caught.</p>
-        </div>
-        <div class="rung">
-          <div class="r">L3 · Orchestrated</div>
-          <h4>Power users, function champions</h4>
-          <p>At this level, people design multi-step workflows that run with proper checkpoints built in, build reusable components that others go on to use, and mentor those still working their way up from L1.</p>
-        </div>
+      <div class="m-auto" style="grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:1.4rem;">
+        <div><span class="k">Verdict 1</span><h4>Yes</h4><p>The outputs hold up. The work moves to the next step, or goes live with its stated authority.</p></div>
+        <div><span class="k">Verdict 2</span><h4>Yes, with changes</h4><p>It can go ahead once named changes are made, each with an owner and a date. This is the verdict that tends to do most of the work.</p></div>
+        <div><span class="k">Verdict 3</span><h4>Not yet</h4><p>A line on the never list is not enforced, a bar has not been met, or a risk has no owner. The reasons are written down, with a route to challenge them.</p></div>
       </div>
-    </div>
-
-    <div class="m-part" id="autonomy">
-      <div class="m-part-head">
-        <span class="m-part-num">03</span>
-        <h2>Earning autonomy: four stages before it acts unattended</h2>
-        <p>Every workflow passes through the same four stages. Capability and risk rise together, on the same dial, so the job is to turn that dial deliberately, one step at a time, on the strength of the evidence, instead of trying to reduce the risk to zero.</p>
-      </div>
-      <div class="m-auto-chart">
-        <svg viewBox="0 0 640 170" role="img" aria-label="Capability unlocked and risk if unmanaged both rise across the four stages, from Shadow to Extended authority">
-          <g stroke="var(--line)" stroke-width="1"><line x1="40" y1="20" x2="620" y2="20"/><line x1="40" y1="70" x2="620" y2="70"/><line x1="40" y1="120" x2="620" y2="120"/><line x1="40" y1="145" x2="620" y2="145"/></g>
-          <polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" points="112,120 257,88 402,51 547,20"/>
-          <polyline fill="none" stroke="var(--warn)" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" points="112,139 257,107 402,62 547,20"/>
-          <g fill="var(--accent)"><circle cx="112" cy="120" r="4.5"/><circle cx="257" cy="88" r="4.5"/><circle cx="402" cy="51" r="4.5"/><circle cx="547" cy="20" r="4.5"/></g>
-          <g fill="var(--warn)"><circle cx="112" cy="139" r="4.5"/><circle cx="257" cy="107" r="4.5"/><circle cx="402" cy="62" r="4.5"/></g>
-          <g font-family="Onest, sans-serif" font-size="12" fill="var(--graphite)" text-anchor="middle"><text x="112" y="165">Shadow</text><text x="257" y="165">Assisted</text><text x="402" y="165">Delegated</text><text x="547" y="165">Extended</text></g>
-          <text x="40" y="14" font-family="Onest, sans-serif" font-size="11" fill="var(--graphite)">Higher</text>
-        </svg>
-        <div class="m-auto-key"><span><i style="background:var(--accent)"></i>Capability unlocked</span><span><i style="background:var(--warn)"></i>Risk if unmanaged</span></div>
-      </div>
-      <div class="m-auto">
-        <div><span class="k">1 · Watch</span><h4>Shadow</h4><p>The system runs in the background on live data, but nobody acts on what it produces yet. Its job is to show that it behaves as people would have.</p><span class="exit"><b>Moves on when</b> its agreement with human judgement has settled, and any disagreements have been understood rather than explained away.</span></div>
-        <div><span class="k">2 · Recommend</span><h4>Assisted</h4><p>A recommendation is now produced, with the evidence behind it, but a person still makes the decision.</p><span class="exit"><b>Moves on when</b> people rarely need to correct it, that rate is still falling and, just as importantly, the people using it every day trust it.</span></div>
-        <div><span class="k">3 · Act, bounded</span><h4>Delegated, within bounds</h4><p>The system acts on its own, but only within defined limits: value limits, particular case types, and confidence thresholds below which it will not proceed. Anything outside goes to a person instead of being guessed at.</p><span class="exit"><b>Moves on when</b> exception handling is proven and the escalation route has held up under real load as well as in a test environment.</span></div>
-        <div><span class="k">4 · Widen on evidence</span><h4>Extended authority</h4><p>From here, the limits are widened gradually, as evidence builds that it is safe to do so.</p><span class="exit"><b>Reviewed against</b> measured performance throughout, and never widened simply because time has passed since the last review.</span></div>
-      </div>
-    </div>
-
-    <div class="m-part" id="deployment-exposure">
-      <div class="m-part-head">
-        <span class="m-part-num">04</span>
-        <h2>Where deployment and exposure meet</h2>
-        <p>Two quite different questions tend to get asked together, and answered as if they were the same. <b>Where does it run</b> decides who can see the data, and what it all costs. <b>What may it touch</b> decides what the system is allowed near in the first place. Set against each other, the right deployment option for a piece of work tends to become clear, and it is rarely the same answer twice. Click a cell to see why.</p>
-      </div>
-      <div class="matrix-scroll">
-        <table class="matrix" id="deployMatrix">
-          <thead>
-            <tr><th></th><th>In-suite AI</th><th>Enterprise assistant</th><th>Own agents, vendor API</th><th>Own agents, own tenant</th><th>Open-weight, self-hosted</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th>Public / low-sensitivity</th>
-              <td class="cell v-green" data-row="Public / low-sensitivity" data-col="In-suite AI" data-verdict="Proceed" data-note="No sensitivity to manage: any option works, including the cheapest.">Proceed</td>
-              <td class="cell v-green" data-row="Public / low-sensitivity" data-col="Enterprise assistant" data-verdict="Proceed" data-note="Fine for public material: enterprise features aren't the point here.">Proceed</td>
-              <td class="cell v-green" data-row="Public / low-sensitivity" data-col="Own agents, vendor API" data-verdict="Proceed" data-note="Works, though this class rarely needs an owned agent layer at all.">Proceed</td>
-              <td class="cell v-green" data-row="Public / low-sensitivity" data-col="Own agents, own tenant" data-verdict="Proceed" data-note="Works, but this is more control than public material needs.">Proceed</td>
-              <td class="cell v-green" data-row="Public / low-sensitivity" data-col="Open-weight, self-hosted" data-verdict="Proceed" data-note="Technically fine: the self-hosting build cost buys nothing extra for this class.">Proceed</td>
-            </tr>
-            <tr>
-              <th>General internal</th>
-              <td class="cell v-green" data-row="General internal" data-col="In-suite AI" data-verdict="Proceed" data-note="The default for everyday internal work, once oversharing and stale access are cleaned up.">Proceed</td>
-              <td class="cell v-green" data-row="General internal" data-col="Enterprise assistant" data-verdict="Proceed" data-note="A sound default for general internal work handled outside the core suite.">Proceed</td>
-              <td class="cell v-green" data-row="General internal" data-col="Own agents, vendor API" data-verdict="Proceed" data-note="Reasonable once a workflow needs its own agents rather than a general assistant.">Proceed</td>
-              <td class="cell v-green" data-row="General internal" data-col="Own agents, own tenant" data-verdict="Proceed" data-note="Works, but usually more infrastructure than general internal work justifies.">Proceed</td>
-              <td class="cell v-amber" data-row="General internal" data-col="Open-weight, self-hosted" data-verdict="Conditional" data-note="Technically fine, rarely worth the build and running cost for work this ordinary.">Conditional</td>
-            </tr>
-            <tr>
-              <th>Confidential business</th>
-              <td class="cell v-amber" data-row="Confidential business" data-col="In-suite AI" data-verdict="Conditional" data-note="Only if the contract you already have with this vendor explicitly covers confidential material.">Conditional</td>
-              <td class="cell v-amber" data-row="Confidential business" data-col="Enterprise assistant" data-verdict="Conditional" data-note="Only with enterprise-grade retention and no-training terms switched on.">Conditional</td>
-              <td class="cell v-green" data-row="Confidential business" data-col="Own agents, vendor API" data-verdict="Proceed" data-note="The usual fit: your own agents, through a gateway you control, with logging.">Proceed</td>
-              <td class="cell v-green" data-row="Confidential business" data-col="Own agents, own tenant" data-verdict="Proceed" data-note="Also a good fit, with the added assurance of your own tenant.">Proceed</td>
-              <td class="cell v-grey" data-row="Confidential business" data-col="Open-weight, self-hosted" data-verdict="Avoid" data-note="Disproportionate: the cost and complexity of self-hosting, for a class a gateway already handles.">Avoid</td>
-            </tr>
-            <tr>
-              <th>Employee personal data</th>
-              <td class="cell v-grey" data-row="Employee personal data" data-col="In-suite AI" data-verdict="Avoid" data-note="Avoid by default: general in-suite AI wasn't built with this class in mind.">Avoid</td>
-              <td class="cell v-amber" data-row="Employee personal data" data-col="Enterprise assistant" data-verdict="Conditional" data-note="Possible, subject to legal counsel's view on where this data may be processed.">Conditional</td>
-              <td class="cell v-amber" data-row="Employee personal data" data-col="Own agents, vendor API" data-verdict="Conditional" data-note="Possible, subject to the same question: where the data is actually allowed to go.">Conditional</td>
-              <td class="cell v-green" data-row="Employee personal data" data-col="Own agents, own tenant" data-verdict="Proceed" data-note="The usual default for this class: data stays inside a tenant you control, in the region you need.">Proceed</td>
-              <td class="cell v-grey" data-row="Employee personal data" data-col="Open-weight, self-hosted" data-verdict="Avoid" data-note="Not recommended for this class: the build doesn't buy proportionate protection.">Avoid</td>
-            </tr>
-            <tr>
-              <th>Customer personal data</th>
-              <td class="cell v-grey" data-row="Customer personal data" data-col="In-suite AI" data-verdict="Avoid" data-note="Avoid: this class belongs to a different decision entirely.">Avoid</td>
-              <td class="cell v-grey" data-row="Customer personal data" data-col="Enterprise assistant" data-verdict="Avoid" data-note="Avoid for the internal operating-model programme: this is product-programme territory.">Avoid</td>
-              <td class="cell v-grey" data-row="Customer personal data" data-col="Own agents, vendor API" data-verdict="Avoid" data-note="Avoid here: this class is usually decided inside the customer-facing product programme.">Avoid</td>
-              <td class="cell v-amber" data-row="Customer personal data" data-col="Own agents, own tenant" data-verdict="Conditional" data-note="Possible, but this belongs to the customer-facing product programme, not the internal one: a separate decision, with its own owner.">Conditional</td>
-              <td class="cell v-grey" data-row="Customer personal data" data-col="Open-weight, self-hosted" data-verdict="Avoid" data-note="Not recommended, and in any case a decision for the product programme, not this one.">Avoid</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="matrix-legend">
-        <span><span class="legend-dot" style="background:var(--accent-soft);border:1px solid var(--accent);"></span>Proceed</span>
-        <span><span class="legend-dot" style="background:color-mix(in srgb, var(--warn) 30%, transparent);border:1px solid var(--warn);"></span>Conditional: check terms, counsel or scope first</span>
-        <span><span class="legend-dot" style="background:color-mix(in srgb, var(--graphite) 25%, transparent);border:1px solid var(--graphite);"></span>Avoid, or belongs to a different decision</span>
-      </div>
-      <div class="matrix-detail" id="matrixDetail">Click a cell above to see the guidance behind it.</div>
-      <p class="matrix-note">Moving right along this table only changes who can see the data and what it all costs. It changes nothing about who could steer the model through something it reads, what it is allowed to do, or who is accountable when it gets something wrong. Those are decisions about architecture and management, and they are what the next diagram is about.</p>
-
+      <p class="ix-follow"><a href="../writing/who-red-teams-the-guardrail.html">What a fair gate looks like →</a></p>
     </div>
 
     <div class="m-part" id="rule-of-two">
       <div class="m-part-head">
-        <span class="m-part-num">05</span>
-        <h2>The Rule of Two: is this safe to run unattended?</h2>
-        <p>Tick the properties a piece of work would have. The verdict, and an example from the industry chosen above, update as you go.</p>
+        <span class="m-part-num">03</span>
+        <h2>The Rule of Two: is this safe to leave running?</h2>
+        <p>Tick the properties a piece of work would have, and the verdict updates as you go.</p>
       </div>
       <div class="r2-wrap">
         <svg viewBox="0 0 340 285" aria-hidden="true" style="width:100%;max-width:340px;">
@@ -349,8 +212,8 @@
           <text x="172" y="163" font-family="Onest, sans-serif" font-size="10" fill="var(--ink)" text-anchor="middle" font-weight="600">containment</text>
         </svg>
         <div class="r2-text">
-          <p>A language model cannot reliably tell a real instruction from its user apart from one hidden in something it is reading, such as a stray line of text on a web page or an email dressed up as something else. The major AI labs say so themselves, and none of them describe it as solved. Where the model runs changes who can see the data and what it all costs. It changes nothing about this risk.</p>
-          <p>What works is containment, sometimes called the <b>Rule of Two</b>. An AI session can reasonably run unattended if it has no more than two of three properties: access to private data, exposure to content it did not write, and the ability to act or communicate with the outside world. Give it all three at once, unsupervised, and you have built exactly the thing a security team loses sleep over.</p>
+          <p>A language model cannot reliably tell a real instruction from its user apart from one hidden in something it is reading, such as a stray line of text on a web page or an email dressed up as something else. The major AI labs say so themselves, and none of them describe it as solved. Where the model runs changes who can see the data. It changes nothing about this risk.</p>
+          <p>What works is containment. Meta’s security researchers call it the <b>Rule of Two</b>, building on Simon Willison’s ‘lethal trifecta’: an AI session can reasonably run without supervision if it has no more than two of three properties, namely access to private data, exposure to content it did not write, and the ability to act or communicate with the outside world. Give it all three at once, unsupervised, and you have built exactly the thing a security team loses sleep over.</p>
         </div>
       </div>
       <div class="riskcalc">
@@ -362,37 +225,37 @@
         <div class="risk-result">
           <span class="risk-verdict ok" id="riskVerdictBadge">Low exposure</span>
           <p class="risk-guide" id="riskGuide">No meaningful exposure from this combination, so not the interesting case. Tick a box above.</p>
-          <div class="risk-example" id="riskExampleBox" hidden>
-            <b>In practice: <span id="riskExampleIndustry">financial services</span></b>
-            <p id="riskExampleText"></p>
+          <div class="risk-example">
+            <b>In practice: Job Scout</b>
+            <p>The model that reads adverts and emails sees untrusted content, but runs on the local PC with no tools and no internet access, so it cannot act on anything it reads. Only a checked summary leaves the machine, and nothing in the system can apply, reply, or contact anyone.</p>
           </div>
         </div>
       </div>
 
-      <p class="ix-follow"><a href="../safety/">Why this matters: the safety and governance techniques behind the method →</a></p>
+      <p class="ix-follow"><a href="../safety/">The safety and governance techniques behind the method →</a></p>
     </div>
 
     <div class="m-part" id="principles">
       <div class="m-part-head">
-        <span class="m-part-num">06</span>
+        <span class="m-part-num">04</span>
         <h2>Principles: what holds it together</h2>
-        <p>The architectural commitments, and the beliefs underneath them.</p>
+        <p>The design commitments I apply to every build, and the beliefs underneath them.</p>
       </div>
       <div class="commitments">
-        <div class="commit"><span class="cn">01</span><p><b>A deterministic core, with models kept to the edges.</b> Language models are used to interpret, draft, and triage. Calculations, transactions, and records of decisions are kept in deterministic code, which behaves the same way every time and so can be replayed and audited. That is what makes a system built partly on unpredictable AI explainable to a risk function, when the question is asked (and it always is).</p></div>
-        <div class="commit"><span class="cn">02</span><p><b>Decisions become precedent.</b> Every approved judgement is saved as a reusable precedent, so the system becomes more capable through use, as well as through further development.</p></div>
-        <div class="commit"><span class="cn">03</span><p><b>No vendor becomes the system of record.</b> Context, skills, evaluation sets, and traces are all kept in formats the organisation owns. The choice of model therefore stays a decision that can be revisited for each workflow, on the evidence, instead of being locked in from the start.</p></div>
+        <div class="commit"><span class="cn">01</span><p><b>Code checks the AI.</b> Models interpret, draft, and triage. Ordinary code checks what they produce before anything is saved, and keeps the record, so a system built partly on unpredictable AI can still be explained and audited.</p></div>
+        <div class="commit"><span class="cn">02</span><p><b>An agent only where one is needed.</b> A step becomes an AI agent only when it needs isolation, independence, or on-demand use. Everything else is ordinary code, which is cheaper, faster, and can be tested exhaustively.</p></div>
+        <div class="commit"><span class="cn">03</span><p><b>Text from strangers is data, never instructions.</b> Anything written by someone else is fenced off, cleaned, and read by something with nothing to steal and nothing it can do.</p></div>
       </div>
 
-      <div class="loop-label">Four of the beliefs underneath it</div>
+      <div class="loop-label">The beliefs underneath it</div>
       <div class="beliefs">
-        <div class="belief"><h5>Measure the value</h5><p>What matters is hours given back, lead times cut, and error rates reduced. Seats issued and prompts run only measure activity. If the value cannot be named and shown against a proper baseline, the work has not been done yet.</p></div>
-        <div class="belief"><h5>Build something people can try</h5><p>A prototype that runs on the organisation’s own data, built in weeks, tends to settle debates that a hundred slides never could, not least because it is put in front of the people who will have to live with the result.</p></div>
-        <div class="belief"><h5>Start small, then scale</h5><p>The destination is described; only the next step is committed to. Each phase is a real decision gate, and the first one is kept cheap enough that stopping there would cost almost nothing.</p></div>
-        <div class="belief"><h5>Keep the judgement with people</h5><p>AI does the assembly work and the first pass; the decisions with real consequences are still made by people. For that reason, confidence thresholds and escalation routes are designed in from day one, instead of being added after something has gone wrong.</p></div>
+        <div class="belief"><h5>Count the checking</h5><p>An agent earns its place only when it gets the job right more often than checking its work costs. The review is where the time goes, so it is designed and measured like everything else.</p></div>
+        <div class="belief"><h5>Short and absolute</h5><p>Four lines that are each true in code are worth more than a page of principles that depend on the model behaving itself.</p></div>
+        <div class="belief"><h5>Never lose, never guess</h5><p>Where a decision belongs to a person, the system suggests and the person confirms. Where data looks damaged, the system stops writing and says so in plain words.</p></div>
+        <div class="belief"><h5>In proportion</h5><p>A personal tool gets ten hostile inputs and an afternoon. A system that touches customers or money gets a great deal more. The rigour scales with what could go wrong.</p></div>
       </div>
 
-      <blockquote class="pull">“Where a model runs decides who can see the data and what it all costs. How the system is designed decides what can go wrong, and that is the part that gets my attention.”<cite>The sentence I ask a board to remember</cite></blockquote>
+      <blockquote class="pull">“If the answer is ‘in the prompt’, it is only a hope.”<cite>From ‘Guardrails the agent can’t talk its way past’</cite></blockquote>
 
       <div class="next-step"><p><b>Where the method goes next</b>How the build itself is run, and how safety calls are made long before a safety team sees them.</p><a class="btn primary" href="../build/">How the build runs →</a><a class="btn" href="../safety/">Safety and governance →</a></div>
     </div>
@@ -402,7 +265,7 @@
 <section>
   <div class="wrap">
     <div class="section-head"><div><div class="eyebrow">Related writing</div><h2 class="title">More on this.</h2></div><a href="../writing/">All writing →</a></div>
-    <div class="latest"><a class="lcard" href="../writing/teach-the-thinking.html"><span class="theme">AI in organisations</span><h3>The method should outlast the consultant</h3><p>The most valuable thing an AI programme can leave behind is a way of thinking the organisation can run for itself.</p></a><a class="lcard" href="../writing/write-the-never-list-first.html"><span class="theme">Building with AI</span><h3>Write the never list first</h3><p>Before deciding what an AI system should do, I write down what it must never do. Then each line is made true in code.</p></a><a class="lcard" href="../writing/private-from-whom.html"><span class="theme">Privacy</span><h3>Private from whom?</h3><p>Why ‘I want privacy’ is not yet a requirement, and the two questions that turn it into one.</p></a></div>
+    <div class="latest"><a class="lcard" href="../writing/write-the-never-list-first.html"><span class="theme">Building with AI</span><h3>Write the never list first</h3><p>Before deciding what an AI system should do, I write down what it must never do. Then each line is made true in code.</p></a><a class="lcard" href="../writing/private-from-whom.html"><span class="theme">Privacy</span><h3>Private from whom?</h3><p>Why ‘I want privacy’ is not yet a requirement, and the two questions that turn it into one.</p></a><a class="lcard" href="../writing/count-the-checking-time.html"><span class="theme">AI in organisations</span><h3>Count the checking time</h3><p>An agent only earns its place when it gets the job right more often than checking costs you. Most pilots never measure the checking.</p></a></div>
   </div>
 </section>
 
@@ -422,195 +285,8 @@
     <div class="fl"><span>Rory McClelland, product and AI-native transformation</span><span>Based in the UK, working with teams wherever they are.</span></div>
   </div>
 </footer>
+<script src="../assets/site.js"></script>
 <script src="../assets/rule-of-two.js"></script>
-<script>
-(function(){
-  var industries = {
-    fs: 'financial services',
-    prof: 'professional services',
-    travel: 'travel & hospitality',
-    retail: 'retail & leisure'
-  };
-
-  var examples = {
-    map: {
-      fs: 'The judgement-bottleneck and queue lenses often point at the same place here: a loan portfolio being migrated between two record-keeping systems, done entirely by hand, one exception at a time.',
-      prof: 'In a reconciliation process, from quote through to cash received, the coordination tax is usually the giveaway: the work passes through several hand-offs before anyone can see whether the numbers agree.',
-      travel: 'This lens usually lands on booking exceptions and refund queues in this sector: work with a clear beginning and end, and a lead time the business already complains about.',
-      retail: 'The thing-we-cannot-do lens tends to surface first here: reviewing every piece of guest feedback, instead of a sample, because nobody has the headcount to read it all.'
-    },
-    rank: {
-      fs: 'A migration slice of this kind tends to qualify on all five gates: it is contained to one sub-process, offers high reuse for the next migration to come, has a baseline the operations team already tracks, can have sandboxed data ready early, and usually has a named sponsor willing to sit through the final playback.',
-      prof: 'A reconciliation workflow tends to score highly on confidence, being a well-bounded task governed largely by clear rules, and even more highly on reuse: the same underlying plumbing (the part that maps one system’s data onto another’s, and checks the results) can go on to serve the next workflows across the estate.',
-      travel: 'A booking-exception workflow tends to score well on effort and risk in this sector, being small, internal, and easily reversible. However, it is the scorecard itself that usually stops a more glamorous, customer-facing idea from jumping the queue.',
-      retail: "This is usually where an enthusiastic sponsor’s pet idea is re-sequenced instead of killed outright: it is scored fairly, and held back for the second wave if it fails the containment test."
-    },
-    prove: {
-      fs: 'A typical pilot here runs for four weeks: a prototype that maps old loan data onto a new system, flags and categorises any inconsistencies, and triages exceptions with a confidence score attached to each. It is then tested against a portfolio nobody on the team has seen before, with the aim of a demo ready to put in front of the board.',
-      prof: 'A typical shape here is six weeks, with two streams of work running in parallel. On one side, a reusable foundation: the plumbing that lets AI agents talk to each other, to the model, and to the organisation’s own data. On the other, a production pilot on one live reconciliation sub-process, running alongside the existing process, on real data.',
-      travel: 'A typical pilot here takes one workflow, such as turning customer enquiries into quotes, and runs it for four weeks on real enquiries. A consultant approves every quote before it reaches a guest, and the time saved is measured against the existing process.',
-      retail: 'It’s the same shape every time, whatever the workflow: real data, a set of examples held back for testing, and a go/no-go decision a leadership team can defend afterwards.'
-    },
-    operationalise: {
-      fs: "A migration agent should move from shadow to assisted only once its agreement rate with the operations team’s own decisions has settled down and its disagreements have been understood, rather than because a launch date has arrived.",
-      prof: 'A reconciliation agent would run with its identity and access wired through the client’s own permission system, a human review step for every package it checks, and full visibility in the client’s existing monitoring tools, so nothing about it is hidden from the team that owns it.',
-      travel: "Being production-ready here means more than a working demo: a named owner outside the transformation team, a tested way to suspend the system, and an exception process written into somebody’s job description.",
-      retail: 'The test applied is the same one every time: could this be switched off safely, by someone other than the person who built it, without anyone finding out the hard way that it couldn’t?'
-    },
-    scale: {
-      fs: 'The data-mapping and testing tools built for a first migration should become the accelerator for the next one. Before the work closes, the reusable core is clearly named and separated out from the logic specific to that one portfolio.',
-      prof: 'The plumbing built for a first reconciliation workflow (the parts that feed it information, coordinate its steps, and connect it to the model) should be documented as a reusable core, so that the next workflow in the estate can be built without starting from scratch.',
-      travel: "Once the first workflow’s foundation exists, a second one in the same estate (a different queue, but on the same underlying systems) tends to cost a fraction of the first.",
-      retail: 'This is the real test of whether the work was ever a proper programme or just a series of one-off builds: does the fourth workflow cost what the first one did, or a fraction of it?'
-    }
-  };
-
-  // Illustrative scores (1 to 5) for the chosen workflow and a tempting alternative.
-  var criteria = [['Business value', 3], ['Confidence', 3], ['Reuse', 2], ['Effort (inverted)', 2], ['Risk (inverted)', 2], ['Adoption', 1]];
-  var rank = {
-    fs: { a: 'Loan migration slice', b: 'Customer-facing advice assistant', sa: [5, 4, 5, 3, 4, 4], sb: [5, 2, 2, 2, 1, 3] },
-    prof: { a: 'Quote-to-cash reconciliation', b: 'Client-facing proposal generator', sa: [4, 5, 5, 3, 4, 3], sb: [4, 3, 2, 3, 2, 3] },
-    travel: { a: 'Booking-exception queue', b: 'Guest-facing trip-planning chatbot', sa: [4, 4, 3, 5, 5, 4], sb: [4, 2, 2, 2, 1, 4] },
-    retail: { a: 'Read every piece of guest feedback', b: "Sponsor's personalised-offers engine", sa: [4, 4, 3, 4, 5, 4], sb: [5, 2, 3, 2, 2, 3] }
-  };
-
-  var scaleLabels = {
-    fs: ['First migration', 'Next portfolio', 'Third system', 'In-house build'],
-    prof: ['First reconciliation', 'Next reconciliation', 'Adjacent finance flow', 'In-house build'],
-    travel: ['Booking exceptions', 'Refunds queue', 'Supplier changes', 'In-house build'],
-    retail: ['Guest feedback', 'Returns reasons', 'Supplier queries', 'In-house build']
-  };
-
-  var riskExamples = {
-    A: {
-      fs: 'The weekly exception pack is assembled for the operations team, drawn entirely from the migration pilot’s own outputs.',
-      prof: 'A completed reconciliation run is turned into the client’s board-ready accuracy scorecard.',
-      travel: 'The weekly capacity and booking-exception report is drafted for the operations team.',
-      retail: 'Internal stock and returns data is summarised into a category manager’s weekly review.'
-    },
-    B: {
-      fs: 'Inbound customer correspondence about a loan account is read and labelled by topic and urgency. Nothing is ever replied to automatically.',
-      prof: 'An inbound support ticket is triaged by category and priority, for a person to pick up afterwards. No account is changed, and no reply is sent.',
-      travel: 'A guest’s complaint email is read and routed to the right team, without anything being drafted or sent back on their behalf.',
-      retail: 'Public reviews and comments are read and tagged by theme for a person to act on. Nothing is published back automatically.'
-    },
-    C: {
-      fs: 'This would be an agent that reads a customer’s message about their loan and updates the account directly. This is later-phase work, rather than something attempted in phase one.',
-      prof: 'This would be an agent that reads a client’s support ticket and changes something in their account, entirely unattended.',
-      travel: 'This would be an agent that reads a guest’s message and rebooks or refunds them automatically. This is the last mile, built only once every earlier phase has held up.',
-      retail: 'This would be an agent that reads a customer message and issues a refund or replacement itself, with no person in the loop at all.'
-    }
-  };
-
-  var state = { industry: 'fs' };
-  try {
-    var saved = JSON.parse(localStorage.getItem('rm-method-state') || '{}');
-    if (saved && saved.industry && industries[saved.industry]) state.industry = saved.industry;
-  } catch (e) {}
-  function persist() {
-    try { localStorage.setItem('rm-method-state', JSON.stringify({ industry: state.industry })); } catch (e) {}
-  }
-  function $(id) { return document.getElementById(id); }
-  function each(sel, fn) { var n = document.querySelectorAll(sel); for (var i = 0; i < n.length; i++) fn(n[i], i); }
-  function lit(el, id) { return (' ' + (el.getAttribute('data-ind') || '') + ' ').indexOf(' ' + id + ' ') > -1; }
-
-  // Build the scorecard rows once, then update widths per industry.
-  (function buildRank() {
-    var html = '<div class="m-rank-key"><span><i style="background:var(--accent)"></i><span id="rkA"></span></span><span><i style="background:var(--graphite);opacity:.55"></i><span id="rkB"></span></span></div>';
-    for (var i = 0; i < criteria.length; i++) {
-      html += '<div class="m-rrow"><span class="lbl">' + criteria[i][0] + '</span><div class="m-bars"><div class="m-bar a"><span data-r="a' + i + '"></span></div><div class="m-bar b"><span data-r="b' + i + '"></span></div></div><span class="w">×' + criteria[i][1] + '</span></div>';
-    }
-    html += '<div class="m-rank-total"><span>Weighted total, chosen</span><b class="ta" id="rkTA"></b><span>Weighted total, held for a later wave</span><b class="tb" id="rkTB"></b></div>';
-    $('rankFig').innerHTML = html;
-  })();
-
-  function renderRank(id) {
-    var d = rank[id], ta = 0, tb = 0, max = 0;
-    $('rkA').textContent = d.a + ' (chosen)';
-    $('rkB').textContent = d.b + ' (held back)';
-    for (var i = 0; i < criteria.length; i++) {
-      var w = criteria[i][1];
-      document.querySelector('[data-r="a' + i + '"]').style.width = (d.sa[i] * 20) + '%';
-      document.querySelector('[data-r="b' + i + '"]').style.width = (d.sb[i] * 20) + '%';
-      ta += d.sa[i] * w; tb += d.sb[i] * w; max += 5 * w;
-    }
-    $('rkTA').textContent = ta + ' / ' + max;
-    $('rkTB').textContent = tb + ' / ' + max;
-  }
-
-  var refreshRisk = null;
-  function showRiskExample(classKey) {
-    var exBox = $('riskExampleBox');
-    if (classKey) {
-      $('riskExampleIndustry').textContent = industries[state.industry];
-      $('riskExampleText').textContent = riskExamples[classKey][state.industry];
-      exBox.hidden = false;
-    } else {
-      exBox.hidden = true;
-    }
-  }
-  function updateRisk() {
-    if (!window.RuleOfTwo) return;
-    if (!refreshRisk) { refreshRisk = window.RuleOfTwo.render(showRiskExample); } else { refreshRisk(); }
-  }
-
-  function setIndustry(id, animate) {
-    if (!industries[id]) return;
-    state.industry = id;
-    each('.ipill', function (p) {
-      var on = p.getAttribute('data-industry') === id;
-      p.classList.toggle('active', on);
-      p.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    each('.ind-label', function (el) { el.textContent = industries[id]; });
-    each('.ind-text', function (el) { el.textContent = examples[el.getAttribute('data-stage')][id]; });
-    each('.lens[data-ind]', function (el) { el.classList.toggle('is-lit', lit(el, id)); });
-    each('.opsgroup li[data-ind]', function (el) { el.classList.toggle('is-lit', lit(el, id)); });
-    each('.reuse-bars .wf', function (el) { el.textContent = scaleLabels[id][+el.getAttribute('data-i')]; });
-    renderRank(id);
-    updateRisk();
-    if (animate) {
-      each('.m-example, .risk-example', function (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
-    }
-    persist();
-  }
-  each('.ipill', function (p) { p.addEventListener('click', function () { setIndustry(this.getAttribute('data-industry'), true); }); });
-
-  // Keep the industry lens just below the sticky nav, whatever height the nav wraps to.
-  var nav = document.querySelector('.topnav');
-  function setNavH() { if (nav) document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px'); }
-  setNavH();
-  window.addEventListener('resize', setNavH);
-
-  // Deployment matrix
-  each('td.cell', function (cell) {
-    cell.setAttribute('tabindex', '0');
-    function pick() {
-      each('td.cell.selected', function (c) { c.classList.remove('selected'); });
-      cell.classList.add('selected');
-      $('matrixDetail').innerHTML = '<b>' + cell.getAttribute('data-row') + ' → ' + cell.getAttribute('data-col') + ': ' + cell.getAttribute('data-verdict') + '.</b> ' + cell.getAttribute('data-note');
-    }
-    cell.addEventListener('click', pick);
-    cell.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-  });
-
-
-  // Theme toggle
-  var themeToggle = $('themeToggle');
-  if (themeToggle) {
-    themeToggle.setAttribute('aria-pressed', document.documentElement.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
-    themeToggle.addEventListener('click', function () {
-      var current = document.documentElement.getAttribute('data-theme');
-      if (!current) current = 'light';
-      var next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      themeToggle.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
-      try { localStorage.setItem('rm-theme', next); } catch (e) {}
-    });
-  }
-
-  setIndustry(state.industry, false);
-})();
-</script>
+<script>window.RuleOfTwo.render();</script>
 </body>
 </html>

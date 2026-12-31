@@ -112,3 +112,9 @@ a.row:hover h3{color:var(--ink);}
   .mx .mono{font-size:.62rem;overflow-wrap:anywhere;}
   .mx .ch{font-size:.56rem;}
 }
+
+.steps.six{grid-template-columns:repeat(6,minmax(0,1fr));}
+.steps.six::before{left:8.3%;right:8.3%;}
+.steps.six::after{left:8.3%;width:16.7%;}
+.nl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;align-items:baseline;font-size:.86rem;color:var(--ink-soft);}
+.nl .mono{color:var(--accent);font-size:.74rem;white-space:nowrap;}

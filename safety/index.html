@@ -137,14 +137,10 @@
 
       <details class="tech" data-group="gate">
         <summary><span class="grp">Gate and govern</span><h3>Risks that can only be managed</h3><span class="gist">Treat prompt injection the way phishing is treated: reduced by design, watched, and owned.</span></summary>
-        <div class="pair"><div><b>The idea</b><p>No AI provider has solved the problem of models being steered by what they read, and the major ones say so. Waiting for a fix means nothing starts; pretending there is one is worse.</p></div><div class="practice"><b>In practice</b><p>The governance model I propose to leadership teams introducing AI agents: a named executive owner accepts the remaining risk in writing, thresholds are set before anything is built, and failures are reported alongside successes.</p></div></div>
+        <div class="pair"><div><b>The idea</b><p>No AI provider has solved the problem of models being steered by what they read, and the major ones say so. Waiting for a fix means nothing starts; pretending there is one is worse.</p></div><div class="practice"><b>In practice</b><p>On my own builds, every safeguard is tested by a quarterly red team, each risk that remains has a named owner and a written note of why it is accepted, and the pass marks are set before anything is built, so failures are reported alongside successes.</p></div></div>
         <a class="see" href="../method/">The method →</a>
       </details>
 
-      <details class="tech" data-group="gate">
-        <summary><span class="grp">Gate and govern</span><h3>Ask security for a design</h3><span class="gist">Ask a scoped question, with a deadline.</span></summary>
-        <div class="pair"><div><b>The idea</b><p>Asked an open question with no scope, no deadline, and no decision rights, the only safe answer a security team can give is no. Overruling them fails too, because an overruled team designs nothing.</p></div><div class="practice"><b>In practice</b><p>The request I recommend leadership teams put to their security team: design the safest set-up for a named list of processes, state the risk that cannot be removed, and deliver in weeks, so that management can decide whether to accept it.</p></div></div>
-      </details>
 
       <details class="tech" data-group="contain">
         <summary><span class="grp">Contain by design</span><h3>The never list</h3><span class="gist">What the system must never do, written first and enforced by design.</span></summary>
@@ -154,14 +150,14 @@
 
       <details class="tech" data-group="contain">
         <summary><span class="grp">Contain by design</span><h3>The Rule of Two</h3><span class="gist">Private data, untrusted content, the ability to act: never all three unsupervised.</span></summary>
-        <div class="pair"><div><b>The idea</b><p>An AI session can reasonably run unattended with at most two of the three. With all three, a single hidden instruction in something it reads can turn it against its user.</p></div><div class="practice"><b>In practice</b><p>Used to decide which parts of a build may run as an agent and which stay as ordinary code, and the basis of the classification I use with organisations deciding what may run unattended.</p></div></div>
+        <div class="pair"><div><b>The idea</b><p>An AI session can reasonably run unattended with at most two of the three. With all three, a single hidden instruction in something it reads can turn it against its user.</p></div><div class="practice"><b>In practice</b><p>Used to decide which parts of a build may run as an agent and which stay as ordinary code. In Job Scout, the model that reads strangers’ text has neither private data nor any way to act.</p></div></div>
         <a class="see" href="#try-it">Try the calculator →</a>
       </details>
 
       <details class="tech" data-group="contain">
-        <summary><span class="grp">Contain by design</span><h3>Data class decides where it runs</h3><span class="gist">How sensitive the data is decides which deployment is acceptable.</span></summary>
-        <div class="pair"><div><b>The idea</b><p>Where a model runs decides who can see the data and what it costs. Setting each class of data against each deployment option makes the right choice for a piece of work plain, and it is rarely the same twice.</p></div><div class="practice"><b>In practice</b><p>The deployment and exposure matrix I use with organisations, from public material that can go anywhere to customer personal data that belongs to a separate decision entirely.</p></div></div>
-        <a class="see" href="../method/#deployment-exposure">See the matrix →</a>
+        <summary><span class="grp">Contain by design</span><h3>Data decides where it runs</h3><span class="gist">How sensitive the data is decides which part of the system may see it, and where.</span></summary>
+        <div class="pair"><div><b>The idea</b><p>Where a model runs decides who can see the data and what it costs. Drawing the boundaries kind of data by kind of data makes the right choice for each piece of work plain, and it is rarely the same twice.</p></div><div class="practice"><b>In practice</b><p>In Job Scout, my mailbox is read only by code on the local PC, adverts and replies are read by a local model with no tools, and only a checked summary goes to the cloud.</p></div></div>
+        <a class="see" href="../writing/private-from-whom.html">Private from whom? →</a>
       </details>
 
       <details class="tech" data-group="contain">
@@ -183,8 +179,8 @@
       </details>
 
       <details class="tech" data-group="contain">
-        <summary><span class="grp">Contain by design</span><h3>Authority is earned</h3><span class="gist">Shadow, assisted, delegated, extended: one step at a time, and back a step after an incident.</span></summary>
-        <div class="pair"><div><b>The idea</b><p>A system starts by watching, then suggests, then acts within bounds, and only then is given more. Each step is earned on evidence, and a confirmed incident steps it back automatically.</p></div><div class="practice"><b>In practice</b><p>The autonomy ladder in the method. In Job Scout: read-only first, a pause switch on the board, and caps on how much a run can do, which also cap its cost.</p></div></div>
+        <summary><span class="grp">Contain by design</span><h3>Authority is earned</h3><span class="gist">Read, then suggest, then act within limits: one step at a time, and back a step after an incident.</span></summary>
+        <div class="pair"><div><b>The idea</b><p>A system starts by watching, then suggests, then acts within bounds, and only then is given more. Each step is earned on evidence, and a confirmed incident steps it back automatically.</p></div><div class="practice"><b>In practice</b><p>In Job Scout: read-only first, then suggested card moves I confirm or dismiss, a pause switch tested on a live run, and caps on how much a run can do, which also cap its cost.</p></div></div>
         <a class="see" href="../method/">The method →</a>
       </details>
 
@@ -219,9 +215,9 @@
         <div class="meta"><span class="tag">Google · Chrome Privacy</span><h3>The review every launch had to clear</h3><p>Launch review · the ‘yes, but’ · privacy as a hygiene factor</p></div>
         <div class="beats">
           <p><b>The problem.</b> Every Chrome launch had to pass a privacy review before it shipped. Engineers sat in the review alongside product, so it tested the design rather than the paperwork, and it returned one of three verdicts: yes; yes, but with required changes; or blocked. Teams could also come early, when they had spotted a risk themselves.</p>
-          <p><b>The tension.</b> The hardest calls were rarely about engineering. Blocking third-party cookies in Incognito was about two weeks of build. At Chrome’s scale, though, it meant modelling the effect on advertising revenue from scratch, and months of competition-law review, because restricting a cookie that rival ad businesses depended on carried risks of its own.</p>
-          <p><b>The decision.</b> It was held back, then shipped in 2020, once another major browser had made the same move and the change had become the industry norm.</p>
-          <p class="lesson">Safety and privacy work is mostly the work around the build: the stakeholders, the money, and the law.</p>
+          <p><b>The tension.</b> The hardest calls were rarely about engineering. At Chrome’s scale, a change that took a couple of weeks to build could affect a great many other businesses, so much of the work was with the stakeholders around it rather than in the code.</p>
+          <p><b>The decision.</b> Blocking third-party cookies in Incognito by default shipped in 2020, as Chrome announced publicly at the time.</p>
+          <p class="lesson">Safety and privacy work is mostly the work around the build: the stakeholders, the partners, and the law.</p>
         </div>
       </article>
       <article class="story" id="story-bumble">
@@ -281,7 +277,7 @@
         </div>
       </div>
     </div>
-    <p class="ix-follow"><a href="../method/#rule-of-two">See worked examples by industry in the method →</a></p>
+    <p class="ix-follow"><a href="../method/#rule-of-two">See the Rule of Two in the method →</a></p>
   </div>
 </section>
 
