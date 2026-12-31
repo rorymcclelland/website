@@ -82,7 +82,7 @@
           <span class="m-dot">01</span>
           <div>
             <h3>Map</h3>
-            <p class="m-q">What are we trying to solve, where could AI help, and what's it worth?</p>
+            <p class="m-q">What are we trying to solve, where could AI help, and what’s it worth?</p>
             <dl class="m-meta">
               <div><dt>Produces</dt><dd>A one-page problem statement, and a longlist of candidate workflows tied to it, each with a baseline and a rough value.</dd></div>
               <div class="gate"><dt>Gate</dt><dd>Is there anything here worth a pilot?</dd></div>
@@ -102,11 +102,11 @@
             <div class="m-fig">
               <p class="m-fig-cap"><span>Five lenses for finding the work</span><span>Lit up for <span class="ind-label">financial services</span></span></p>
               <div class="lenses-grid">
-                <div class="lens" data-ind="prof"><b>Coordination tax</b>Where time goes to work about work, not the work.</div>
+                <div class="lens" data-ind="prof"><b>Coordination tax</b>Where time goes on work about work, rather than the work itself.</div>
                 <div class="lens" data-ind=""><b>Context assembly tax</b>What has to be gathered before real work can start.</div>
                 <div class="lens" data-ind="fs"><b>Judgement bottleneck</b>Whose desk everything unusual lands on.</div>
                 <div class="lens" data-ind="fs travel"><b>The queue</b>Processes with a lead time the business complains about.</div>
-                <div class="lens" data-ind="retail"><b>The thing we can't do at all</b>What's never attempted because it would take too many people.</div>
+                <div class="lens" data-ind="retail"><b>The thing we can’t do at all</b>What’s never attempted because it would take too many people.</div>
               </div>
             </div>
             <div class="m-example"><b>In practice: <span class="ind-label">financial services</span></b><p class="ind-text" data-stage="map"></p></div>
@@ -219,7 +219,7 @@
       <div class="m-part-head">
         <span class="m-part-num">02</span>
         <h2>The practice: how people work day to day</h2>
-        <p>While the engine rebuilds workflows, people's own use of AI has to grow alongside it. Three levels describe that, and most of an organisation should end up at the second.</p>
+        <p>While the engine rebuilds workflows, people’s own use of AI has to grow alongside it. Three levels describe that, and most of an organisation should end up at the second.</p>
       </div>
       <div class="rungs">
         <div class="rung">
@@ -230,7 +230,7 @@
         <div class="rung">
           <div class="r">L2 · Delegated</div>
           <h4>Where most people should live</h4>
-          <p>Whole tasks are handed over and reviewed afterwards, from within a saved workspace that already has the right context loaded into it. It's here that most of the model's mistakes tend to get caught.</p>
+          <p>Whole tasks are handed over and reviewed afterwards, from within a saved workspace that already has the right context loaded into it. It’s here that most of the model’s mistakes tend to get caught.</p>
         </div>
         <div class="rung">
           <div class="r">L3 · Orchestrated</div>
@@ -356,7 +356,7 @@
       <div class="riskcalc">
         <div class="riskcalc-toggles">
           <label class="rtoggle"><input type="checkbox" id="rk-data"><span class="rswitch"></span><span class="rlabel">Has access to private data</span></label>
-          <label class="rtoggle"><input type="checkbox" id="rk-content"><span class="rswitch"></span><span class="rlabel">Reads content it didn't write</span></label>
+          <label class="rtoggle"><input type="checkbox" id="rk-content"><span class="rswitch"></span><span class="rlabel">Reads content it didn’t write</span></label>
           <label class="rtoggle"><input type="checkbox" id="rk-act"><span class="rswitch"></span><span class="rlabel">Can act, or talk to the outside world</span></label>
         </div>
         <div class="risk-result">
@@ -376,7 +376,7 @@
       <div class="m-part-head">
         <span class="m-part-num">06</span>
         <h2>Principles: what holds it together</h2>
-        <p>Three architectural commitments, and four of the beliefs underneath them.</p>
+        <p>The architectural commitments, and the beliefs underneath them.</p>
       </div>
       <div class="commitments">
         <div class="commit"><span class="cn">01</span><p><b>A deterministic core, with models kept to the edges.</b> Language models are used to interpret, draft, and triage. Calculations, transactions, and records of decisions are kept in deterministic code, which behaves the same way every time and so can be replayed and audited. That is what makes a system built partly on unpredictable AI explainable to a risk function, when the question is asked (and it always is).</p></div>
@@ -387,12 +387,12 @@
       <div class="loop-label">Four of the beliefs underneath it</div>
       <div class="beliefs">
         <div class="belief"><h5>Measure the value</h5><p>What matters is hours given back, lead times cut, and error rates reduced. Seats issued and prompts run only measure activity. If the value cannot be named and shown against a proper baseline, the work has not been done yet.</p></div>
-        <div class="belief"><h5>Build something people can try</h5><p>A prototype that runs on the organisation's own data, built in weeks, tends to settle debates that a hundred slides never could, not least because it is put in front of the people who will have to live with the result.</p></div>
+        <div class="belief"><h5>Build something people can try</h5><p>A prototype that runs on the organisation’s own data, built in weeks, tends to settle debates that a hundred slides never could, not least because it is put in front of the people who will have to live with the result.</p></div>
         <div class="belief"><h5>Start small, then scale</h5><p>The destination is described; only the next step is committed to. Each phase is a real decision gate, and the first one is kept cheap enough that stopping there would cost almost nothing.</p></div>
         <div class="belief"><h5>Keep the judgement with people</h5><p>AI does the assembly work and the first pass; the decisions with real consequences are still made by people. For that reason, confidence thresholds and escalation routes are designed in from day one, instead of being added after something has gone wrong.</p></div>
       </div>
 
-      <blockquote class="pull">"Where a model runs decides who can see the data and what it all costs. How the system is designed decides what can go wrong, and that is the part that gets my attention."<cite>The sentence I ask a board to remember</cite></blockquote>
+      <blockquote class="pull">“Where a model runs decides who can see the data and what it all costs. How the system is designed decides what can go wrong, and that is the part that gets my attention.”<cite>The sentence I ask a board to remember</cite></blockquote>
 
       <div class="next-step"><p><b>Where the method goes next</b>How the build itself is run, and how safety calls are made long before a safety team sees them.</p><a class="btn primary" href="../build/">How the build runs →</a><a class="btn" href="../safety/">Safety and governance →</a></div>
     </div>
@@ -443,7 +443,7 @@
       fs: 'A migration slice of this kind tends to qualify on all five gates: it is contained to one sub-process, offers high reuse for the next migration to come, has a baseline the operations team already tracks, can have sandboxed data ready early, and usually has a named sponsor willing to sit through the final playback.',
       prof: 'A reconciliation workflow tends to score highly on confidence, being a well-bounded task governed largely by clear rules, and even more highly on reuse: the same underlying plumbing (the part that maps one system’s data onto another’s, and checks the results) can go on to serve the next workflows across the estate.',
       travel: 'A booking-exception workflow tends to score well on effort and risk in this sector, being small, internal, and easily reversible. However, it is the scorecard itself that usually stops a more glamorous, customer-facing idea from jumping the queue.',
-      retail: "This is usually where an enthusiastic sponsor's pet idea is re-sequenced instead of killed outright: it is scored fairly, and held back for the second wave if it fails the containment test."
+      retail: "This is usually where an enthusiastic sponsor’s pet idea is re-sequenced instead of killed outright: it is scored fairly, and held back for the second wave if it fails the containment test."
     },
     prove: {
       fs: 'A typical pilot here runs for four weeks: a prototype that maps old loan data onto a new system, flags and categorises any inconsistencies, and triages exceptions with a confidence score attached to each. It is then tested against a portfolio nobody on the team has seen before, with the aim of a demo ready to put in front of the board.',
@@ -452,15 +452,15 @@
       retail: 'It’s the same shape every time, whatever the workflow: real data, a set of examples held back for testing, and a go/no-go decision a leadership team can defend afterwards.'
     },
     operationalise: {
-      fs: "A migration agent should move from shadow to assisted only once its agreement rate with the operations team's own decisions has settled down and its disagreements have been understood, not because a launch date has arrived.",
+      fs: "A migration agent should move from shadow to assisted only once its agreement rate with the operations team’s own decisions has settled down and its disagreements have been understood, rather than because a launch date has arrived.",
       prof: 'A reconciliation agent would run with its identity and access wired through the client’s own permission system, a human review step for every package it checks, and full visibility in the client’s existing monitoring tools, so nothing about it is hidden from the team that owns it.',
-      travel: "Being production-ready here means more than a working demo: a named owner outside the transformation team, a tested way to suspend the system, and an exception process written into somebody's job description.",
+      travel: "Being production-ready here means more than a working demo: a named owner outside the transformation team, a tested way to suspend the system, and an exception process written into somebody’s job description.",
       retail: 'The test applied is the same one every time: could this be switched off safely, by someone other than the person who built it, without anyone finding out the hard way that it couldn’t?'
     },
     scale: {
       fs: 'The data-mapping and testing tools built for a first migration should become the accelerator for the next one. Before the work closes, the reusable core is clearly named and separated out from the logic specific to that one portfolio.',
       prof: 'The plumbing built for a first reconciliation workflow (the parts that feed it information, coordinate its steps, and connect it to the model) should be documented as a reusable core, so that the next workflow in the estate can be built without starting from scratch.',
-      travel: "Once the first workflow's foundation exists, a second one in the same estate (a different queue, but on the same underlying systems) tends to cost a fraction of the first.",
+      travel: "Once the first workflow’s foundation exists, a second one in the same estate (a different queue, but on the same underlying systems) tends to cost a fraction of the first.",
       retail: 'This is the real test of whether the work was ever a proper programme or just a series of one-off builds: does the fourth workflow cost what the first one did, or a fraction of it?'
     }
   };
@@ -495,7 +495,7 @@
       retail: 'Public reviews and comments are read and tagged by theme for a person to act on. Nothing is published back automatically.'
     },
     C: {
-      fs: 'This would be an agent that reads a customer’s message about their loan and updates the account directly. This is later-phase work, not something attempted in phase one.',
+      fs: 'This would be an agent that reads a customer’s message about their loan and updates the account directly. This is later-phase work, rather than something attempted in phase one.',
       prof: 'This would be an agent that reads a client’s support ticket and changes something in their account, entirely unattended.',
       travel: 'This would be an agent that reads a guest’s message and rebooks or refunds them automatically. This is the last mile, built only once every earlier phase has held up.',
       retail: 'This would be an agent that reads a customer message and issues a refund or replacement itself, with no person in the loop at all.'
