@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Who red-teams the guardrail? · Rory McClelland</title>
-<meta name="description" content="OpenAI's browsing safety check can reportedly block a website with no reason given and no way to appeal. A guardrail that cannot explain itself becomes a problem of its own.">
+<meta name="description" content="OpenAI’s browsing safety check can reportedly block a website with no reason given and no way to appeal. A guardrail that cannot explain itself becomes a problem of its own.">
 <meta name="author" content="Rory McClelland">
 <meta name="theme-color" content="#F3F5EE">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://mcclelland.info/writing/who-red-teams-the-guardrail">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Who red-teams the guardrail? · Rory McClelland">
-<meta property="og:description" content="OpenAI's browsing safety check can reportedly block a website with no reason given and no way to appeal. A guardrail that cannot explain itself becomes a problem of its own.">
+<meta property="og:description" content="OpenAI’s browsing safety check can reportedly block a website with no reason given and no way to appeal. A guardrail that cannot explain itself becomes a problem of its own.">
 <meta property="og:url" content="https://mcclelland.info/writing/who-red-teams-the-guardrail">
 <meta property="og:image" content="https://mcclelland.info/writing/img/who-red-teams-the-guardrail.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,7 +40,7 @@
   <header class="post-head read">
     <div class="eyebrow">Writing · Red team</div>
     <h1>Who red-teams the guardrail?</h1>
-    <p class="dek">OpenAI's browsing safety check can reportedly block a website with no reason given and no way to appeal. A guardrail that cannot explain itself becomes a problem of its own.</p>
+    <p class="dek">OpenAI’s browsing safety check can reportedly block a website with no reason given and no way to appeal. A guardrail that cannot explain itself becomes a problem of its own.</p>
     <div class="meta"><span><b>Rory McClelland</b></span><span>October 2026</span><span>4 min read</span></div>
   </header>
   <figure class="hero-fig"><svg viewBox="0 0 1200 630" role="img" aria-labelledby="h1t"><title id="h1t">A two-by-two grid of harmful or legitimate against let through or blocked. The legitimate-but-blocked square is highlighted under a magnifying glass, labelled what nobody tests.</title><rect class="s-bg" width="1200" height="630"/><text class="t-disp s-ink" x="60" y="104" font-size="56">who red-teams the guardrail?</text><text class="t-lab s-gr" x="470.0" y="184" font-size="15" letter-spacing="1.4" text-anchor="middle">LET THROUGH</text><text class="t-lab s-gr" x="920.0" y="184" font-size="15" letter-spacing="1.4" text-anchor="middle">BLOCKED</text><text class="t-lab s-gr" x="230" y="276.0" font-size="15" letter-spacing="1.4" text-anchor="end">HARMFUL</text><text class="t-lab s-gr" x="230" y="426.0" font-size="15" letter-spacing="1.4" text-anchor="end">LEGITIMATE</text><rect class="s-paper" style="stroke:var(--line)" x="250" y="200" width="440" height="140" stroke-width="1.5"/><text class="t-body s-ink" x="280" y="260" font-size="25">the bad thing gets in</text><text class="t-note s-acc" x="280" y="298" font-size="21">what red teams test</text><rect class="s-paper" style="stroke:var(--line)" x="700" y="200" width="440" height="140" stroke-width="1.5"/><text class="t-body s-gr" x="730" y="279.0" font-size="25">the guard working</text><path class="k-acc" d="M1066,270.0 l14,14 l26,-30" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect class="s-paper" style="stroke:var(--line)" x="250" y="350" width="440" height="140" stroke-width="1.5"/><text class="t-body s-gr" x="280" y="429.0" font-size="25">the guard working</text><path class="k-acc" d="M616,420.0 l14,14 l26,-30" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect class="s-hl" style="stroke:var(--line)" x="700" y="350" width="440" height="140" stroke-width="1.5"/><text class="t-body s-ink" x="730" y="410" font-size="25">the good thing is stopped</text><text class="t-note s-ink" x="730" y="448" font-size="21">what nobody tests</text><circle class="k-ink" cx="1070" cy="412" r="30" stroke-width="6"/><path class="k-ink" d="M1091,433 l26,26" stroke-width="9" stroke-linecap="round"/><text class="t-lab s-gr" x="60" y="575" font-size="15" letter-spacing="1.2">MCCLELLAND.INFO · WRITING</text></svg></figure>
@@ -63,7 +63,7 @@
     <p>On Taylor’s account, Aura reportedly has none of the three, at least for the site owner on the other side of it. That matters more as more traffic arrives through agents. A silent block from a browsing tool is starting to look like being removed from a search index, without the webmaster tools.</p>
 
     <h2>Red-team the false positives</h2>
-    <p>The other detail worth noticing is that the check reportedly fails open: if the status request hits a network error, access is allowed. That is a reasonable choice for availability, and a red team would note straight away that it means the guard is absent exactly when something unusual is happening.</p>
+    <p>The other detail worth noticing is that the check reportedly fails open: if the status request hits a network error, access is allowed. That is a reasonable choice for availability, however a red team would note straight away that it means the guard is absent exactly when something unusual is happening.</p>
     <p>Most red-teaming of guardrails asks one question: does the bad thing get through? It should ask a second: does the good thing get stopped? A guardrail that blocks legitimate businesses is failing too, only out of sight, and the cost lands on someone who cannot see why.</p>
     <p class="aside">Ask whether the bad thing gets through, and whether the good thing gets stopped.</p>
     <p>In my RFI tool, answers above a confidence line can be approved in bulk. Before trusting that line, I measured the near misses sitting just above it (0 of 33 in the last evaluation), and I re-measure after every change. The same discipline applies to a block list. Measure how often it is wrong in both directions, and publish enough for the people affected to understand it.</p>
@@ -71,7 +71,7 @@
     <h2>Build the appeal into the guardrail</h2>
     <p>If you are building an agent that refuses things, and you should be, design the refusal as part of the product from day one. Give a reason someone can act on, and a route to challenge it, with a person accountable for the answer. Keep a record, and review it for the mistakes. Then put the guardrail itself in front of your red team, and ask them to find the good things it stops.</p>
     <p>Safety that nobody can question tends to drift, and people are more likely to trust a gate that can explain itself.</p>
-    <p style="font-size:.85rem;color:var(--graphite)">Sources: <a href="https://www.searchenginejournal.com/openais-aura-safety-check-can-block-your-site-from-chatgpt-browsing/594322/" target="_blank" rel="noopener">OpenAI's Aura Safety Check Can Block Your Site From ChatGPT Browsing</a>, Dan Taylor, Search Engine Journal, 29 October 2026.</p>
+    <p style="font-size:.85rem;color:var(--graphite)">Sources: <a href="https://www.searchenginejournal.com/openais-aura-safety-check-can-block-your-site-from-chatgpt-browsing/594322/" target="_blank" rel="noopener">OpenAI’s Aura Safety Check Can Block Your Site From ChatGPT Browsing</a>, Dan Taylor, Search Engine Journal, 29 October 2026.</p>
 
     <div class="after">
       <div class="who"><img src="../headshot-mono-light.jpg" alt=""><p>Rory McClelland leads product, with a background in privacy and user safety at Google Chrome and Bumble, and now builds with AI. <a href="../work/">See the work</a> or write to <a href="mailto:hello&#64;mcclelland&#46;info">hello&#64;mcclelland&#46;info</a>.</p></div>
@@ -84,7 +84,7 @@
   <div class="wrap">
     <div class="contact-card">
       <h2 class="title">Available for consulting engagements <span class="dim">and permanent roles leading AI-native transformation.</span></h2>
-      <p>The best way to get in touch is by email. I'm always happy to talk through a specific workflow, a rollout that's stalled somewhere along the way, or a question a security team has been asked with no deadline attached to it. I read and reply to email myself, usually within a day.</p>
+      <p>The best way to get in touch is by email. I’m always happy to talk through a specific workflow, a rollout that’s stalled somewhere along the way, or a question a security team has been asked with no deadline attached to it. I read and reply to email myself, usually within a day.</p>
       <div class="btns"><a class="btn primary" href="mailto:hello&#64;mcclelland&#46;info">hello&#64;mcclelland&#46;info</a><a class="btn" href="https://linkedin.com/in/rorymcclelland" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/rorymcclelland" target="_blank" rel="noopener">GitHub</a></div>
     </div>
   </div>

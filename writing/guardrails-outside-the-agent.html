@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Guardrails the agent can’t talk its way past · Rory McClelland</title>
-<meta name="description" content="Nvidia's new agent safety platform puts the guard outside the agent. It is the right instinct, and you do not need a data centre to apply it.">
+<meta name="description" content="Nvidia’s new agent safety platform puts the guard outside the agent. It is the right instinct, and you do not need a data centre to apply it.">
 <meta name="author" content="Rory McClelland">
 <meta name="theme-color" content="#F3F5EE">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://mcclelland.info/writing/guardrails-outside-the-agent">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Guardrails the agent can’t talk its way past · Rory McClelland">
-<meta property="og:description" content="Nvidia's new agent safety platform puts the guard outside the agent. It is the right instinct, and you do not need a data centre to apply it.">
+<meta property="og:description" content="Nvidia’s new agent safety platform puts the guard outside the agent. It is the right instinct, and you do not need a data centre to apply it.">
 <meta property="og:url" content="https://mcclelland.info/writing/guardrails-outside-the-agent">
 <meta property="og:image" content="https://mcclelland.info/writing/img/guardrails-outside-the-agent.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,7 +40,7 @@
   <header class="post-head read">
     <div class="eyebrow">Writing · Guardrails</div>
     <h1>Guardrails the agent can’t talk its way past</h1>
-    <p class="dek">Nvidia's new agent safety platform puts the guard outside the agent. It is the right instinct, and you do not need a data centre to apply it.</p>
+    <p class="dek">Nvidia’s new agent safety platform puts the guard outside the agent. It is the right instinct, and you do not need a data centre to apply it.</p>
     <div class="meta"><span><b>Rory McClelland</b></span><span>October 2026</span><span>4 min read</span></div>
   </header>
   <figure class="hero-fig"><svg viewBox="0 0 1200 630" role="img" aria-labelledby="h1t"><title id="h1t">An agent inside a dashed fence labelled the prompt, which has a gap it slips through, and a solid padlocked wall labelled the code and the permissions, where its escape stops.</title><rect class="s-bg" width="1200" height="630"/><rect class="s-hl" x="56" y="246" width="470" height="34"/><text class="t-disp s-ink" x="60" y="196" font-size="60">guardrails the</text><text class="t-disp s-ink" x="60" y="272" font-size="60">agent can’t pass.</text><text class="t-note s-acc" x="62" y="380" font-size="24">a rule in a prompt is a request.</text><text class="t-note s-acc" x="62" y="414" font-size="24">a rule in the code is a control.</text><text class="t-lab s-ink" x="660" y="92" font-size="14" letter-spacing="1.2">THE CODE · THE PERMISSIONS</text><rect class="k-ink" x="660" y="108" width="470" height="380" stroke-width="9"/><path class="k-ink" d="M1114,286 v-14 a16,16 0 0 1 32,0 v14" stroke-width="5"/><rect class="s-ink" x="1106" y="284" width="48" height="40" rx="4"/><circle class="s-hl" cx="1130" cy="302" r="5"/><text class="t-lab s-gr" x="730" y="172" font-size="14" letter-spacing="1.2">THE PROMPT</text><path class="k-gr" d="M990,262 V186 H730 V406 H990 V322" stroke-width="2.5" stroke-dasharray="10 8"/><line class="k-ink" x1="855" y1="236" x2="855" y2="214" stroke-width="3"/><circle class="s-acc" cx="855" cy="208" r="7"/><rect class="s-paper" style="stroke:var(--ink)" x="800" y="236" width="110" height="92" rx="18" stroke-width="3"/><circle class="s-ink" cx="835" cy="276" r="7"/><circle class="s-ink" cx="875" cy="276" r="7"/><path class="k-ink" d="M836,302 h38" stroke-width="3" stroke-linecap="round"/><path class="k-acc" d="M916,290 C960,290 1000,292 1068,292" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/><path class="k-acc" d="M1056,280 L1072,292 L1056,304" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path style="stroke:var(--warn)" fill="none" d="M1084,262 l10,-12 M1086,292 h16 M1084,322 l10,12" stroke-width="3" stroke-linecap="round"/><text class="t-note s-gr" x="900" y="452" font-size="20" text-anchor="middle">slips past the prompt, stops at the wall.</text><text class="t-lab s-gr" x="60" y="575" font-size="15" letter-spacing="1.2">MCCLELLAND.INFO · WRITING</text></svg></figure>
@@ -49,9 +49,9 @@
     <p>The line that stayed with me is from one of the launch partners, SpaceXAI: safety “should be enforced outside the model by additional controls the agent can’t get past”. I think that sums up the argument, and it applies to a hobby project on a laptop as much as to a rack of Nvidia hardware.</p>
 
     <h2>A prompt is a request</h2>
-    <p>Most guardrails I see in early agent builds live in the system prompt. “Never share the customer’s address.” “Do not send anything without approval.” They read well in a demo, and they are written in the same language the attacker uses. A web page, an email, or a document the agent reads can carry instructions of its own, and the model has no reliable way to tell your rules from theirs. This is known as prompt injection.</p>
+    <p>Most guardrails I see in early agent builds live in the system prompt. ‘Never share the customer’s address.’ ‘Do not send anything without approval.’ They read well in a demo, however they are written in the same language the attacker uses. A web page, an email, or a document the agent reads can carry instructions of its own, and the model has no reliable way to tell your rules from theirs. This is known as prompt injection.</p>
     <p>So a rule in a prompt is a request to the model. A rule in the code, the permissions, or the infrastructure is a control. The model can be persuaded to ignore the first. It cannot be persuaded to use a capability it was never given.</p>
-    <p class="aside">If the answer is “in the prompt”, it is only a hope.</p>
+    <p class="aside">If the answer is ‘in the prompt’, it is only a hope.</p>
 
     <h2>Where each line of my never list lives</h2>
     <p>Every build I do starts with a <a href="write-the-never-list-first.html">never list</a>: the things the system must never do, written before any code. The habit I have added since is a second column, which says where each line is enforced. Here is part of the list for Job Scout, the agent that runs my morning job search:</p>
@@ -79,7 +79,7 @@
     <p>The principle is the valuable part: put the enforcement where the agent cannot reach it, and decide that before the build starts, because retrofitting it later means taking capabilities away from something people already rely on.</p>
 
     <h2>One question for your own build</h2>
-    <p>Take your never list, or write one, and add the second column. For each line, ask where it is enforced. If the answer is “in the prompt”, it is only a hope. Move it into the permissions, the code, or the infrastructure, or accept the risk with your eyes open and write down who signed it off.</p>
+    <p>Take your never list, or write one, and add the second column. For each line, ask where it is enforced. If the answer is ‘in the prompt’, it is only a hope. Move it into the permissions, the code, or the infrastructure, or accept the risk with your eyes open and write down who signed it off.</p>
     <p>However clever or persuasive the agent is, it should still be unable to do the things on the list.</p>
     <p style="font-size:.85rem;color:var(--graphite)">Sources: <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Open-Agent-Safety-Platform-to-Secure-Agents-From-Testing-to-Deployment/default.aspx" target="_blank" rel="noopener">NVIDIA Launches Open Agent Safety Platform to Secure Agents From Testing to Deployment</a>, Nvidia, 28 September 2026; <a href="https://forbes.com/sites/timbajarin/2026/10/30/nvidia-takes-on-rogue-ai-agents-with-software-and-hardware-guardrails" target="_blank" rel="noopener">Nvidia Takes On Rogue AI Agents With Software And Hardware Guardrails</a>, Tim Bajarin, Forbes, 30 October 2026; <a href="https://www.beri.net/article/monday-com-infra-agents-terraform-helm-50-percent-tickets-guardrails-shared-platform" target="_blank" rel="noopener">monday.com Agents Resolve Half of 1,688 Infra Tickets a Month</a>, Rajesh Beri, 30 October 2026, summarising monday.com’s engineering post of 26 October.</p>
 
@@ -94,7 +94,7 @@
   <div class="wrap">
     <div class="contact-card">
       <h2 class="title">Available for consulting engagements <span class="dim">and permanent roles leading AI-native transformation.</span></h2>
-      <p>The best way to get in touch is by email. I'm always happy to talk through a specific workflow, a rollout that's stalled somewhere along the way, or a question a security team has been asked with no deadline attached to it. I read and reply to email myself, usually within a day.</p>
+      <p>The best way to get in touch is by email. I’m always happy to talk through a specific workflow, a rollout that’s stalled somewhere along the way, or a question a security team has been asked with no deadline attached to it. I read and reply to email myself, usually within a day.</p>
       <div class="btns"><a class="btn primary" href="mailto:hello&#64;mcclelland&#46;info">hello&#64;mcclelland&#46;info</a><a class="btn" href="https://linkedin.com/in/rorymcclelland" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/rorymcclelland" target="_blank" rel="noopener">GitHub</a></div>
     </div>
   </div>

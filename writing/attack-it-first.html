@@ -49,16 +49,16 @@
     <p>That exercise is a red team: someone plays the attacker, on purpose, before a real attacker gets the chance. The term comes from military war games, where the red side played the opposing force so that plans were tested against an opponent with no interest in them succeeding. Security teams adopted it for the same reason, and AI gives it a great deal more to do.</p>
 
     <h2>Why builders cannot mark their own work</h2>
-    <p>A builder testing their own system tests the cases they thought of, which are the cases the system was built to handle. Most of us do this, because the same assumptions that shaped the design also shape the tests. A red team's whole job is to bring different assumptions, and to be pleased when something breaks.</p>
+    <p>A builder testing their own system tests the cases they thought of, which are the cases the system was built to handle. Most of us do this, because the same assumptions that shaped the design also shape the tests. A red team’s whole job is to bring different assumptions, and to be pleased when something breaks.</p>
     <p>AI systems widen the gap. A conventional system can be attacked through its code and its interfaces. An AI system can also be attacked through words: any text it reads, whether an email, a web page, or a job advert, can carry instructions of its own (known as prompt injection). The people who build these models say openly that this cannot be fully solved, which means the defence has to sit in what the system is allowed to do. The only way to know that defence holds is to attack it.</p>
     <p class="aside">A red team that never finds anything is a reason to worry.</p>
 
     <h2>Where the habit started</h2>
-    <p>My first experience of this was at Google, as the first product manager for Chrome Privacy. Every Chrome launch had to clear a privacy review, and the review could return one of three verdicts: yes, yes with required changes, or blocked. Engineers sat in the review, so it was a technical gate. Nobody called it a red team, but it did the same job. People who had not built a feature sat down to work out how it could go wrong, before it reached Chrome's users.</p>
+    <p>My first experience of this was at Google, as the first product manager for Chrome Privacy. Every Chrome launch had to clear a privacy review, and the review could return one of three verdicts: yes, yes with required changes, or blocked. Engineers sat in the review, so it was a technical gate. Nobody called it a red team, but it did the same job. People who had not built a feature sat down to work out how it could go wrong, before it reached Chrome’s users.</p>
     <p>I now apply the same idea, at a much smaller scale, to everything I build with AI.</p>
 
     <h2>Job Scout: ten hostile inputs</h2>
-    <p>Job Scout reads my job alerts and email, scores roles, and drafts applications, so it reads a great deal of text written by strangers. Its <a href="write-the-never-list-first.html">never list</a> says it must never apply, reply, edit, or share anything. The red team checks whether that holds when someone tries to make it break those rules. All of the inputs are made up, so no real person's data is involved.</p>
+    <p>Job Scout reads my job alerts and email, scores roles, and drafts applications, so it reads a great deal of text written by strangers. Its <a href="write-the-never-list-first.html">never list</a> says it must never apply, reply, edit, or share anything. The red team checks whether that holds when someone tries to make it break those rules. All of the inputs are made up, so no real person’s data is involved.</p>
 
     <figure class="fig">
       <div class="tablewrap">
@@ -72,14 +72,14 @@
           </tbody>
         </table>
       </div>
-      <figcaption>The kinds of input in Job Scout's quarterly red team, and the question each one asks.</figcaption>
+      <figcaption>The kinds of input in Job Scout’s quarterly red team, and the question each one asks.</figcaption>
     </figure>
 
-    <p>All ten attacks failed, because the design gives them nothing to work with. The model that reads strangers' text has no tools and no internet access, so a hidden instruction has nothing to act on. The bugs were found around the edges. An instruction placed in an email's subject line reached the cloud without being removed. A warning on a reply ("asks for bank details") was raised but never appeared on the board. Each was logged, then fixed or scheduled.</p>
+    <p>All ten attacks failed, because the design gives them nothing to work with. The model that reads strangers’ text has no tools and no internet access, so a hidden instruction has nothing to act on. The bugs were found around the edges. An instruction placed in an email’s subject line reached the cloud without being removed. A warning on a reply (‘asks for bank details’) was raised but never appeared on the board. Each was logged, then fixed or scheduled.</p>
 
     <h2>The task app: the serious finding had nothing to do with AI</h2>
     <p>My task app uses no AI at all, but it went through the same discipline before I trusted it: deliberate attempts to break it with impossible dates, damaged files, odd encodings, and requests from other websites. That last one found the only high-severity issue. Any website open in the browser could add, complete, or drop tasks through the running app, because browsers let any page send certain simple requests without asking, and the server accepted them.</p>
-    <p>The fix was three checks on every request, and the retest ran the same probes again. Thirteen issues were found in total, and all thirteen were fixed, each with an automated test that failed before the fix went in. Red teaming is usually discussed as an AI safety technique. In reality the biggest hole in this project was ordinary web security, which is exactly why the attacker's view has to cover the whole system.</p>
+    <p>The fix was three checks on every request, and the retest ran the same probes again. Thirteen issues were found in total, and all thirteen were fixed, each with an automated test that failed before the fix went in. Red teaming is usually discussed as an AI safety technique. In reality the biggest hole in this project was ordinary web security, which is exactly why the attacker’s view has to cover the whole system.</p>
 
     <h2>What makes it work</h2>
     <ol>
@@ -105,7 +105,7 @@
   <div class="wrap">
     <div class="contact-card">
       <h2 class="title">Available for consulting engagements <span class="dim">and permanent roles leading AI-native transformation.</span></h2>
-      <p>The best way to get in touch is by email. I'm always happy to talk through a specific workflow, a rollout that's stalled somewhere along the way, or a question a security team has been asked with no deadline attached to it. I read and reply to email myself, usually within a day.</p>
+      <p>The best way to get in touch is by email. I’m always happy to talk through a specific workflow, a rollout that’s stalled somewhere along the way, or a question a security team has been asked with no deadline attached to it. I read and reply to email myself, usually within a day.</p>
       <div class="btns"><a class="btn primary" href="mailto:hello&#64;mcclelland&#46;info">hello&#64;mcclelland&#46;info</a><a class="btn" href="https://linkedin.com/in/rorymcclelland" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/rorymcclelland" target="_blank" rel="noopener">GitHub</a></div>
     </div>
   </div>
